@@ -85,6 +85,9 @@ button.step:hover { color: var(--blue-ink); }
 .steps li[data-status="now"] .step-dot { border-color: #ad431d; background: var(--orange-light); }
 .decision-title { font-size: clamp(1.4rem, 2.45vw, 2rem); letter-spacing: -.04em; }
 .decision-context { margin: 9px 0 15px; color: var(--muted); }
+.practice-targets { margin-bottom: 12px; border-inline-start: 2px solid var(--line); padding-inline-start: 10px; color: var(--muted); font-size: 13px; text-wrap: pretty; }
+.practice-targets strong { color: var(--ink); }
+.practice-targets ul { margin: 4px 0; padding-inline-start: 19px; }
 .choices { display: grid; gap: 9px; }
 .choice { display: grid; text-align: start; align-items: center; grid-template-columns: auto 1fr auto; gap: 10px; padding: 11px 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
 .choice:hover, .choice:active { background: var(--orange-light); border-color: #ae4928; }
@@ -165,6 +168,14 @@ td:last-child { background: #eeeffc; }
 .budget-answers button { text-align: start; }
 .budget-answers button[aria-pressed="true"] { background: var(--orange-light); border-color: #b35432; }
 .budget-quiz .feedback { margin-top: 8px; }
+.worksheet-action { margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.worksheet-action p { color: var(--muted); font-size: 13px; text-wrap: pretty; }
+.negotiation { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.negotiation-start { margin-top: 20px; }
+.negotiation h3 { font-size: 19px; text-wrap: balance; }
+.negotiation p { max-width: 68ch; margin-top: 7px; color: var(--muted); text-wrap: pretty; }
+.negotiation-compare { margin-top: 12px; font-variant-numeric: tabular-nums; }
+.cash-worksheet { display: none; }
 
 .primary, .secondary, .subtle { display: inline-flex; gap: 7px; align-items: center; justify-content: center; font-size: 14px; font-weight: 750; padding: 6px 12px; border: 1px solid transparent; border-radius: 7px; }
 .primary { background: var(--orange); border-color: #a94f2e; }
@@ -253,6 +264,9 @@ td:last-child { background: #eeeffc; }
 }
 @media (max-width: 360px) {
   .intro-fields, .field-grid { grid-template-columns: minmax(0,1fr); }
+  .budget-compare th:first-child { width: 29%; }
+  .budget-compare .budget-balance { font: 800 13px/1.5 var(--numeric); font-variant-numeric: tabular-nums; }
+  .budget-compare .budget-balance span { font-family: var(--sans); }
 }
 /* Only content identity changes restart these short entrances; DOM nodes stay mounted. */
 .content-transition[data-transition="a"] { animation: content-in-a 160ms ease-out; }
@@ -271,4 +285,27 @@ td:last-child { background: #eeeffc; }
   .quote-grid { display: block; }
   .quote-paper, .checklist { break-inside: avoid; border-color: #777; border-radius: 0; }
   .checklist { margin-top: 14px; }
+
+  @page cash-worksheet { size: A4 portrait; margin: 12mm; }
+  body:has(.cash-worksheet) { page: cash-worksheet; }
+  main > .content-transition:has(.cash-worksheet) > :not(.budget-practice),
+  .budget-practice:has(.cash-worksheet) > :not(.cash-worksheet) { display: none !important; }
+  .budget-practice:has(.cash-worksheet) { margin: 0; border: 0; padding: 0; background: #fff; }
+  .cash-worksheet { display: block; color: #000; font: 10.5pt/1.35 var(--sans); font-variant-numeric: tabular-nums; }
+  .cash-worksheet h1 { font-size: 23pt; margin: 1mm 0 2mm; }
+  .cash-worksheet h2 { font-size: 13pt; margin-bottom: 2mm; }
+  .cash-worksheet p + p { margin-top: 1mm; }
+  .cash-worksheet section { margin-top: 4mm; break-inside: avoid; }
+  .worksheet-figures { display: grid; grid-template-columns: repeat(4, 1fr); margin: 4mm 0 0; border: 1px solid #555; }
+  .worksheet-figures > div { padding: 2mm; }
+  .worksheet-figures > div + div { border-inline-start: 1px solid #555; }
+  .worksheet-figures dd { margin: 1mm 0 0; font-weight: 800; font-size: 13pt; }
+  .cash-worksheet table { margin-top: 3mm; font-size: 9pt; }
+  .cash-worksheet th:first-child { width: 22%; }
+  .cash-worksheet th, .cash-worksheet td { border: 1px solid #555; background: #fff; padding: 1.5mm; }
+  .worksheet-exercise td { height: 10mm; }
+  .worksheet-lines div { height: 7mm; border-bottom: 1px solid #777; }
+  .worksheet-key { border-top: 1px dashed #000; padding-top: 2mm; }
+  .worksheet-key > p:first-child { margin-bottom: 3mm; font-size: 9pt; }
+  .worksheet-key > p:last-child { margin-top: 2mm; }
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ledger, scenarios, type Choice } from "../lib/scenarios.ts";
+import { ledger, scenarios, targetGaps, type Choice } from "../lib/scenarios.ts";
 
 const outcomes = {
   illustration: { opening: 2500, low: 4600, full: 6200, cost: 900, hours: 12, deposit: 2480, cashAtStart: 4080, total: 7850, totalCost: 1150, totalHours: 17, paid: 5165, due: 2685, cash: 6515, freeCash: 1350, freeHours: 16 },
@@ -35,6 +35,19 @@ for (const scenario of scenarios) {
         assert.equal(result.cash + result.cost, e.opening + result.paid);
       }
     }
+  });
+
+  test(`${scenario.id}: the two practice targets admit multiple paths and reject all B`, () => {
+    const choices = [0, 1] as const;
+    const successful: string[] = [];
+    for (const quote of choices) for (const deposit of choices) for (const change of choices) for (const payment of choices) {
+      const path = [quote, deposit, change, payment] as const;
+      const gaps = targetGaps(scenario.id, ledger(scenario, path));
+      if (gaps.overBudget === 0 && gaps.cashShortfall === 0) successful.push(path.join(""));
+    }
+    assert.ok(successful.length >= 2);
+    assert.ok(!successful.includes("1111"));
+    assert.ok(targetGaps(scenario.id, ledger(scenario, [1, 1, 1, 1])).overBudget > 0);
   });
 }
 

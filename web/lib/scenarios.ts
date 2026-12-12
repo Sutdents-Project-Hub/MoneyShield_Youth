@@ -44,6 +44,20 @@ export type Metrics = {
   cash: number;
   hourly: number | null;
 };
+
+export const practiceTargets = {
+  illustration: { budget: 6_500, cash: 4_000 },
+  editing: { budget: 9_000, cash: 3_500 },
+  photography: { budget: 11_500, cash: 3_800 },
+} satisfies Record<ScenarioId, { budget: number; cash: number }>;
+
+export function targetGaps(id: ScenarioId, metrics: Pick<Metrics, "agreed" | "cash">) {
+  const target = practiceTargets[id];
+  return {
+    overBudget: Math.max(0, metrics.agreed - target.budget),
+    cashShortfall: Math.max(0, target.cash - metrics.cash),
+  };
+}
 export const stages: readonly Localized[] = [
   ["報價", "Quote"], ["訂金", "Deposit"], ["變更", "Scope"], ["收款", "Payment"],
 ];

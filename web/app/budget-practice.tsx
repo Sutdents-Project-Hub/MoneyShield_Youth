@@ -1,8 +1,10 @@
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Printer } from "lucide-react";
 import { useRef, type Dispatch, type SetStateAction } from "react";
-import { arrivalOptions, budgetLimit, nextMonthBudget, parseBudgetAmount, type Arrival } from "@/lib/budget";
+import { arrivalOptions, budgetLimit, earlyPaymentPercent, negotiatePayment, negotiationOptions, nextMonthBudget, parseBudgetAmount, type Arrival, type NegotiationChoice } from "@/lib/budget";
 import { tr, type Language, type Localized, type Metrics } from "@/lib/scenarios";
 import { money, number } from "./shared";
+import { focusContent } from "./navigation";
+import { CashWorksheet } from "./cash-worksheet";
 
 const arrivals = {
   day7: ["第 7 天到帳", "Day 7"],
@@ -21,10 +23,12 @@ export type BudgetDraft = {
   expense: string;
   goal: string;
   answer: number | null;
+  negotiationOpen: boolean;
+  negotiation: NegotiationChoice | null;
 };
 
 export function freshBudget(): BudgetDraft {
-  return { arrival: "day21", expense: "3000", goal: "1000", answer: null };
+  return { arrival: "day21", expense: "3000", goal: "1000", answer: null, negotiationOpen: false, negotiation: null };
 }
 
 type BudgetProps = {
@@ -33,6 +37,8 @@ type BudgetProps = {
   draft: BudgetDraft;
   setDraft: Dispatch<SetStateAction<BudgetDraft>>;
   heading: React.RefObject<HTMLHeadingElement | null>;
+  negotiationHeading: React.RefObject<HTMLHeadingElement | null>;
+  scenarioTitle: Localized;
 };
 
 function Balance({ lang, value }: { lang: Language; value: number }) {
@@ -66,14 +72,23 @@ function BudgetAmount({
   </div>;
 }
 
-export function BudgetPractice({ lang, metrics, draft, setDraft, heading }: BudgetProps) {
+export function BudgetPractice({ lang, metrics, draft, setDraft, heading, negotiationHeading, scenarioTitle }: BudgetProps) {
   const l = (copy: Localized) => tr(lang, copy);
   const m = (amount: number) => money(lang, amount);
   const firstAnswer = useRef<HTMLButtonElement>(null);
+  const firstOffer = useRef<HTMLButtonElement>(null);
   const expense = parseBudgetAmount(draft.expense);
   const goal = parseBudgetAmount(draft.goal);
   const result = expense === null || goal === null ? null : nextMonthBudget(metrics, draft.arrival, expense, goal);
   const title = ["下月預算", "Next month’s budget"] as const;
+  const valid = expense !== null && goal !== null;
+  const offers = draft.negotiationOpen && draft.negotiation !== null && valid
+    ? negotiationOptions.map((choice) => negotiatePayment(metrics, choice, expense, goal))
+    : null;
+  const offerLabels = {
+    early: ["接受折讓，第 7 天收款", "Offer a discount and get paid on day 7"],
+    late: ["維持原價，第 21 天收款", "Keep the full price and get paid on day 21"],
+  } satisfies Record<NegotiationChoice, Localized>;
 
   function changeAmount(field: "expense" | "goal", value: string) {
     setDraft((current) => ({ ...current, [field]: value }));
@@ -158,6 +173,15 @@ export function BudgetPractice({ lang, metrics, draft, setDraft, heading }: Budg
       </div>
     </div>
 
+    <div className="worksheet-action">
+      <button type="button" className="secondary" onClick={() => { if (valid) window.print(); }} disabled={!valid}>
+        <Printer size={17} aria-hidden="true" />{l(["列印現金流練習單", "Print cash flow worksheet"])}
+      </button>
+      <p>{valid
+        ? l(["一頁 A4，依這一輪的數字手算，折起頁底答案再核對。", "One A4 page with your current figures. Fold away the answer key before working it out by hand."])
+        : l(["修正上方金額後即可列印。", "Correct the amounts above to print the worksheet."])}</p>
+    </div>
+
     {expense !== null && goal !== null && <>
       <h3 id="budget-compare-title">{l(["如果改變到帳時間？", "What if the timing changes?"])}</h3>
       <table className="budget-compare" aria-labelledby="budget-compare-title">
@@ -206,5 +230,67 @@ export function BudgetPractice({ lang, metrics, draft, setDraft, heading }: Budg
         firstAnswer.current?.focus();
       }}>{l(["再答一次", "Reset answer"])}</button>}
     </fieldset>
+
+    {!draft.negotiationOpen && <button type="button" className="secondary negotiation-start" aria-controls="negotiation"
+      aria-expanded={false} onClick={() => {
+        setDraft((current) => ({ ...current, negotiationOpen: true }));
+        requestAnimationFrame(() => focusContent(negotiationHeading.current, true));
+      }}>{l(["試試折讓換早收", "Try a discount for earlier payment"])}</button>}
+
+    <section id="negotiation" className="negotiation" aria-labelledby="negotiation-title" hidden={!draft.negotiationOpen}>
+      <h3 id="negotiation-title" tabIndex={-1} ref={negotiationHeading}>{l(["客戶議價", "Client negotiation"])}</h3>
+      <p>{l([
+        `客戶提議第 7 天付待收尾款 ${m(metrics.due)} 的 ${earlyPaymentPercent}%，四捨五入至整元，差額免付。若維持原價，則第 21 天付清。`,
+        `The client offers to pay ${earlyPaymentPercent}% of the ${m(metrics.due)} outstanding on day 7, rounded to the nearest whole dollar, with the rest waived. If you keep the full price, they pay on day 21.`,
+      ])}</p>
+      <p>{valid
+        ? l([
+          `這輪沿用上方的月初現金、第 14 天支出 ${m(expense)} 與儲蓄目標 ${m(goal)}。你會選哪個條件？`,
+          `Use the opening cash above, the ${m(expense)} day 14 expense, and the ${m(goal)} savings goal. Which offer would you take?`,
+        ])
+        : l(["先修正上方的預算金額，再試選一種條件。", "Correct the budget amounts above before choosing an offer."])}
+        {" "}<a href="#budget-expense">{l(["調整金額", "Edit amounts"])}</a>
+      </p>
+      <div className="budget-answers" role="group" aria-labelledby="negotiation-title">
+        {negotiationOptions.map((choice, index) => <button key={choice} type="button" className="secondary"
+          ref={index === 0 ? firstOffer : undefined} disabled={!valid} aria-pressed={draft.negotiation === choice}
+          onClick={() => setDraft((current) => ({ ...current, negotiation: choice }))}>{l(offerLabels[choice])}</button>)}
+      </div>
+      <p role="status" className="budget-announcement">{offers && l([
+        "已顯示兩種條件的比較，可在選項下方查看。",
+        "Both offers are now compared below the choices.",
+      ])}</p>
+      {offers && <>
+        <table className="budget-compare negotiation-compare" aria-label={l(["議價結果比較", "Compare negotiation outcomes"])}>
+          <thead><tr>
+            <th scope="col">{l(["收款條件", "Payment terms"])}</th>
+            {negotiationOptions.map((choice) => <th scope="col" key={choice} data-selected={draft.negotiation === choice}>
+              {choice === "early" ? l(["第 7 天折讓", "Day 7 with discount"]) : l(["第 21 天全額", "Day 21 in full"])}
+              {draft.negotiation === choice && <small>{l(["目前選擇", "Selected"])}</small>}
+            </th>)}
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">{l(["第 14 天扣除後", "Day 14 after expense"])}</th>
+              {offers.map((offer, i) => <td key={i}><Balance lang={lang} value={offer.afterExpense} /></td>)}</tr>
+            <tr><th scope="row">{l(["月底餘額", "Month-end balance"])}</th>
+              {offers.map((offer, i) => <td key={i}><Balance lang={lang} value={offer.monthEnd} /></td>)}</tr>
+            <tr><th scope="row">{l(["少收金額", "Amount waived"])}</th>
+              {offers.map((offer, i) => <td key={i}>{m(offer.waived)}</td>)}</tr>
+            <tr><th scope="row">{l(["可存入目標", "Can put toward goal"])}</th>
+              {offers.map((offer, i) => <td key={i}>{m(offer.canSave)}</td>)}</tr>
+          </tbody>
+        </table>
+        <p className="budget-insight">{l([
+          `提前收款讓第 14 天的現金多 ${m(offers[0].received)}。等到第 21 天可多收 ${m(offers[0].waived)}，但那筆尾款趕不上第 14 天的支出。`,
+          `Early payment gives you ${m(offers[0].received)} more cash on day 14. Waiting until day 21 brings in ${m(offers[0].waived)} more, but the payment arrives after the day 14 expense.`,
+        ])}</p>
+        <button type="button" className="subtle" onClick={() => {
+          setDraft((current) => ({ ...current, negotiation: null }));
+          focusContent(firstOffer.current);
+        }}>{l(["重試議價", "Try the negotiation again"])}</button>
+      </>}
+    </section>
+
+    {valid && <CashWorksheet lang={lang} metrics={metrics} expense={expense} goal={goal} scenarioTitle={scenarioTitle} />}
   </section>;
 }

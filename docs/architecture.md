@@ -41,4 +41,6 @@
 
 四步完成後，`app/budget-practice.tsx` 以該情境的月底現金和待收餘額呼叫 `lib/budget.ts`。試算只加當月實收、扣一次必要支出，另計儲蓄目標可達額。負餘額保留為缺口，仍未收到的款項不當作現金。此區只接受新臺幣整元，與自訂報價工具的幣別分開。
 
-草稿與理解題選擇由 `app/workspace.tsx` 在記憶體管理。切換語言及往返報價頁保留，重玩、換案、重設或重新載入會清空。沒有擴充 `moneyshield-youth:v1`，預算不寫入歷程、報價或匯出文件。
+草稿與理解題選擇由 `app/workspace.tsx` 在記憶體管理。切換語言及往返報價頁保留，重玩、換案、重設或重新載入會清空。沒有擴充 `moneyshield-youth:v1`，預算與議價不寫入歷程、報價或報價匯出檔。
+
+`lib/scenarios.ts` 的 `targetGaps` 分別算出議定金額超過預算及月底現金不足的部分，原有 `ledger` 計算不變。`lib/budget.ts` 的 `negotiatePayment` 先將待收款乘 95% 後四捨五入至整元，或保留原額，再交由 `nextMonthBudget` 試算。折讓已免付，不列入待收。`app/cash-worksheet.tsx` 使用同一套算式產生獨立的列印頁。支出或目標無效時不產生練習單。

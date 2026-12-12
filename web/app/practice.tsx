@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Camera, Check, Clapperboard, GitCompareArrows, History, PencilRuler, RotateCcw, Wallet } from "lucide-react";
 import { useRef, type Dispatch, type SetStateAction } from "react";
-import { ledger, scenarios, stages, tr, type Localized, type Language, type Scenario, type Choice, type Metrics } from "@/lib/scenarios";
+import { ledger, practiceTargets, scenarios, stages, targetGaps, tr, type Localized, type Language, type Scenario, type Choice, type Metrics } from "@/lib/scenarios";
 import { savePath, type Workspace } from "@/lib/storage";
 import { focusContent, useContentTransition } from "./navigation";
 import { DeskArt } from "./art";
@@ -88,6 +88,9 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
   const done = path.length === stages.length;
   const { question, context, options } = stageCopy(scenario, path, lang);
   const metrics = ledger(scenario, path);
+  const targets = practiceTargets[id];
+  const gaps = targetGaps(id, metrics);
+  const m = (amount: number) => money(lang, amount);
   const cashLabel = metrics.cash < 0 ? l(["現金缺口", "Cash shortfall"]) : l(metricNames.cash);
   const upfrontCash = ledger(scenario, path.slice(0, 2)).cash;
   const paidChange = ledger(scenario, [path[0], path[1], 1, path[3]]);
@@ -102,6 +105,7 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
   const previousMetrics = comparison ? ledger(scenario, comparison) : null;
   const heading = useRef<HTMLHeadingElement>(null);
   const budgetHeading = useRef<HTMLHeadingElement>(null);
+  const negotiationHeading = useRef<HTMLHeadingElement>(null);
   const comparisonHeading = useRef<HTMLHeadingElement>(null);
   const questionContent = useContentTransition(`${id}:${path.length}`);
   const heroContent = useContentTransition(id);
@@ -131,7 +135,7 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
   return (
     <>
       <div className="page-heading">
-        <div><h1>{l(["接案練習室", "Freelance Practice"])}</h1><p>{l(["練習報價、談範圍、收尾款，看看每一步怎麼改變你的現金。", "Set your price, handle scope changes, and see how each decision affects your cash."])}</p></div>
+        <div><h1>{l(["接案練習室", "Freelance Practice"])}</h1><p>{l(["接案收入與現金流練習。從報價、談範圍到收尾款，看看每一步怎麼改變手上的現金。", "Practice managing freelance income and cash flow, from quoting and negotiating scope to getting paid."])}</p></div>
         <span className="quiet-tag"><span />{storageError ? l(["僅限本次練習", "This session only"]) : l(["進度留在這個瀏覽器", "Progress stays in this browser"])}</span>
       </div>
 
@@ -172,6 +176,27 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
           <div className="content-transition" ref={questionContent}>
             <h2 id="decision-title" className="decision-title" tabIndex={-1} ref={heading}>{done ? l(["這一案的月底結果", "Your month-end outcome"]) : l(question)}</h2>
             <p className="decision-context">{done ? l([`月底${cashLabel}為 ${money(lang, Math.abs(metrics.cash))}，另外有 ${money(lang, metrics.due)} 還沒收到。回到先前步驟，可以走另一條路。`, `${cashLabel} at month-end is ${money(lang, Math.abs(metrics.cash))}, with ${money(lang, metrics.due)} still outstanding. Revisit an earlier decision to try another path.`]) : context}</p>
+            <div className="practice-targets">
+              <p><strong>{l(["雙重練習目標", "Two practice targets"])}</strong></p>
+              <p>{l([
+                `議定總額不超過客戶預算 ${m(targets.budget)}，本月底現金至少 ${m(targets.cash)}。`,
+                `Keep the agreed total within the client’s ${m(targets.budget)} budget and end this month with at least ${m(targets.cash)} in cash.`,
+              ])}</p>
+              {done && <>
+                <ul>
+                  <li>{gaps.overBudget > 0
+                    ? l([`超出客戶預算 ${m(gaps.overBudget)}`, `Over the client’s budget by ${m(gaps.overBudget)}`])
+                    : l([`符合客戶預算，剩餘 ${m(targets.budget - metrics.agreed)}`, `Within the client’s budget, with ${m(targets.budget - metrics.agreed)} left`])}</li>
+                  <li>{gaps.cashShortfall > 0
+                    ? l([`距月底現金目標還差 ${m(gaps.cashShortfall)}`, `${m(gaps.cashShortfall)} short of the month-end cash target`])
+                    : l([`達到月底現金目標，高出 ${m(metrics.cash - targets.cash)}`, `Month-end cash target met, with ${m(metrics.cash - targets.cash)} to spare`])}</li>
+                </ul>
+                {(gaps.overBudget > 0 || gaps.cashShortfall > 0) && <p>{l([
+                  "可以回到前面的步驟重試。和客戶再談工作範圍或收款時間時，你會先談哪一項？",
+                  "You can revisit an earlier step. If you renegotiated with the client, would you start with scope or payment timing?",
+                ])}</p>}
+              </>}
+            </div>
             {done && <p className="feedback">{feedback}</p>}
             {!done && <div className="choices">
               {options.map(([title, description], option) => (
@@ -182,6 +207,10 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
             </div>}
             {path.length > 0 && <div className="decision-actions">
               {done && <button className="primary" onClick={() => focusContent(budgetHeading.current, true)}>{l(["試做下月預算", "Try next month’s budget"])}<ArrowDown size={17} aria-hidden="true" /></button>}
+              {done && <button className="secondary" aria-controls="negotiation" aria-expanded={budget.negotiationOpen} onClick={() => {
+                setBudget((current) => ({ ...current, negotiationOpen: true }));
+                requestAnimationFrame(() => focusContent(negotiationHeading.current, true));
+              }}>{l(["挑戰客戶議價", "Try the client negotiation"])}<ArrowDown size={17} aria-hidden="true" /></button>}
               <button className="subtle" onClick={() => rewind(done ? 0 : path.length - 1)}>{done ? <RotateCcw size={17} /> : <ArrowLeft size={17} />}{done ? l(["重玩這個情境", "Replay this case"]) : l(["回上一步並保存原路徑", "Go back and save this path"])}</button>
               {previousMetrics && <button className="subtle" onClick={() => focusContent(comparisonHeading.current, true)}><GitCompareArrows size={17} />{l(["比較路徑", "Compare paths"])}</button>}
             </div>}
@@ -205,7 +234,8 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
         </aside>
       </div>
 
-      {done && <BudgetPractice lang={lang} metrics={metrics} draft={budget} setDraft={setBudget} heading={budgetHeading} />}
+      {done && <BudgetPractice lang={lang} metrics={metrics} draft={budget} setDraft={setBudget}
+        heading={budgetHeading} negotiationHeading={negotiationHeading} scenarioTitle={scenario.title} />}
 
       {previousMetrics && comparison && <section className="comparison" aria-labelledby="comparison-title">
         <div className="comparison-head">

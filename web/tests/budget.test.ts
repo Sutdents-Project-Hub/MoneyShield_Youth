@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { arrivalOptions, budgetLimit, nextMonthBudget, parseBudgetAmount } from "../lib/budget.ts";
+import { arrivalOptions, budgetLimit, negotiatePayment, nextMonthBudget, parseBudgetAmount } from "../lib/budget.ts";
 import { ledger, scenarios } from "../lib/scenarios.ts";
 
 for (const scenario of scenarios) {
@@ -24,6 +24,18 @@ for (const scenario of scenarios) {
         assert.equal(result.monthEnd, opening + result.received - expense);
         assert.equal(result.canSave + result.savingsGap, goal);
       }
+      const discounted = negotiatePayment(current, "early", expense, goal);
+      const fullPrice = negotiatePayment(current, "late", expense, goal);
+      assert.deepEqual(fullPrice, { ...late, waived: 0 });
+      assert.equal(discounted.received, Math.floor((95 * current.due + 50) / 100));
+      assert.equal(discounted.received + discounted.waived + current.paid, current.agreed);
+      assert.equal(discounted.outstanding, 0);
+      assert.equal(discounted.afterExpense, opening + discounted.received - expense);
+      assert.equal(discounted.monthEnd, discounted.afterExpense);
+      assert.equal(discounted.afterExpense - fullPrice.afterExpense, discounted.received);
+      assert.equal(fullPrice.monthEnd - discounted.monthEnd, discounted.waived);
+      assert.equal(discounted.canSave, Math.max(0, Math.min(goal, discounted.monthEnd)));
+      assert.equal(discounted.savingsGap, goal - discounted.canSave);
     }
   });
 }
@@ -39,6 +51,17 @@ test("late payment can leave an interim shortfall even when month-end savings ma
   assert.deepEqual(nextMonthBudget(opening, "day7", 3000, 3000), {
     received: 6500, outstanding: 0, afterExpense: 2650, monthEnd: 2650, canSave: 2650, savingsGap: 350,
   });
+});
+
+test("discount rounds the receipt at a half dollar and waives only the residual", () => {
+  for (const [due, received, waived] of [[9, 9, 0], [10, 10, 0], [11, 10, 1], [30, 29, 1]]) {
+    const ledger = { cash: -12, due };
+    assert.deepEqual(negotiatePayment(ledger, "early", 1, 3), {
+      received, waived, outstanding: 0, afterExpense: received - 13, monthEnd: received - 13,
+      canSave: due === 30 ? 3 : 0, savingsGap: due === 30 ? 0 : 3,
+    });
+    assert.deepEqual(ledger, { cash: -12, due });
+  }
 });
 
 test("zero expense, goal, cash and receipts work; savings stay capped at the goal", () => {

@@ -3,6 +3,9 @@ import type { Metrics } from "./scenarios";
 export const arrivalOptions = ["day7", "day21", "unpaid"] as const;
 export type Arrival = (typeof arrivalOptions)[number];
 export const budgetLimit = 100_000;
+export const earlyPaymentPercent = 95;
+export const negotiationOptions = ["early", "late"] as const;
+export type NegotiationChoice = (typeof negotiationOptions)[number];
 
 export function parseBudgetAmount(raw: string): number | null {
   if (!/^[0-9]+$/.test(raw)) return null;
@@ -28,5 +31,20 @@ export function nextMonthBudget(
     monthEnd,
     canSave,
     savingsGap: goal - canSave,
+  };
+}
+
+export function negotiatePayment(
+  { cash, due }: Pick<Metrics, "cash" | "due">,
+  choice: NegotiationChoice,
+  expense: number,
+  goal: number,
+) {
+  const early = choice === "early";
+  const payment = early ? Math.round(due * earlyPaymentPercent / 100) : due;
+
+  return {
+    ...nextMonthBudget({ cash, due: payment }, early ? "day7" : "day21", expense, goal),
+    waived: due - payment,
   };
 }
