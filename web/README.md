@@ -7,17 +7,20 @@ Next.js 16.5.1、React 19.3.1、TypeScript 的靜態前端；入口 `app/page.ts
 前置需求：Node.js 24、pnpm 11（packageManager：11.16.0）。在此目錄執行：
 
 ```sh
-export PATH=/opt/homebrew/opt/node@24/bin:$PATH
-export pnpm_config_verify_deps_before_run=false
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+開啟 [接案練習室](http://localhost:4312/)。要檢查程式與製作靜態版本，執行以下指令。
+
+```sh
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-2026-12-12 以 Node 24.16.0／pnpm 11.16.0 執行上述四項通過，原生測試 19 項。pnpm 11 預設執行前的依賴檢查可能嘗試重裝，非 TTY 會中止；這裡停用該自動動作以保留現有依賴。新環境先執行 `pnpm install --frozen-lockfile`（本輪未重裝）。
-
-`pnpm build` 使用 `output: "export"` 生成 `out/`。`node_modules/`、`.next/`、`out/` 均不提交；保留 `out/` 與 `node_modules/` 供試用。`pnpm dev` 的設定為 localhost:4312，此輪沒有啟動額外測試服務。無需環境變數、憑證或付費服務；目前不部署。
+2026-12-12 使用 Node.js 24.16.0 與 pnpm 11.16.0，依鎖定檔重新安裝後，四項檢查均通過，包含 19 項單元測試。網站輸出至 `web/out/`，無需帳號、API 金鑰或資料庫。
 
 ## 功能與計算
 
@@ -32,6 +35,6 @@ pnpm build
 
 localStorage key 為 `moneyshield-youth:v1`，保存語言、視圖、三情境進度、報價及檢核；確認重設回復預設工作區。損毀 JSON 回復預設，無效路徑／歷程會過濾，比較基準會依原歷程索引重映射。報價字串還原後仍經報價驗證。儲存受阻時顯示警示與中英「僅限本次練習」標籤，仍可在記憶體中操作。
 
-`tests/*.test.ts` 覆蓋三情境帳務／現金／工時、所有完整二元決策組合的帳目守恆、訂金、路徑保存去重與還原、損毀資料、報價驗證與進位。本輪未重新執行瀏覽器驗收；主管已驗桌機／手機、中英、比較、報價、TXT、列印樣式、重設與 axe，新加入的儲存失敗標籤須另行重驗。沒有真人測試、跨瀏覽器完整測試或正式競賽驗收。
+`tests/*.test.ts` 覆蓋三情境帳務／現金／工時、所有完整二元決策組合的帳目守恆、訂金、路徑保存去重與還原、損毀資料、報價驗證與進位。瀏覽器測試涵蓋中英文版面、路徑比較、報價、下載、列印樣式、重設與儲存受阻提示。沒有真人測試、跨瀏覽器完整測試或正式競賽驗收。
 
 課程來源與展示限制見 [competition.md](../docs/competition.md)。

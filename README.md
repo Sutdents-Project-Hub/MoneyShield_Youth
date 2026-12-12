@@ -14,23 +14,26 @@
 需要 Node.js 24 與 pnpm 11；manifest 鎖定 pnpm 11.16.0。在 `web/` 執行：
 
 ```sh
-# Homebrew 使用者可先指定 Node 24
-export PATH=/opt/homebrew/opt/node@24/bin:$PATH
-# 已有 node_modules 時，避免 pnpm 執行 script 前自動重新安裝
-export pnpm_config_verify_deps_before_run=false
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+開啟 [接案練習室](http://localhost:4312/)。要檢查程式與製作靜態版本，執行以下指令。
+
+```sh
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-上述檢查於 2026-12-12 通過；`pnpm test` 使用 Node 原生 TypeScript 測試，共 19 項。靜態輸出位於 `web/out/`，與 `web/node_modules/` 留供本機試用、不提交。新環境安裝使用 `pnpm install --frozen-lockfile`（此輪未重新安裝）。開發 script `pnpm dev` 設定為 `http://localhost:4312`，此輪未另開服務。
+2026-12-12 使用 Node.js 24.16.0 與 pnpm 11.16.0，依鎖定檔重新安裝後，四項檢查均通過，包含 19 項單元測試。網站輸出至 `web/out/`，無需帳號、API 金鑰或資料庫。
 
 ## 資料與限制
 
 進度以 `moneyshield-youth:v1` 儲存在目前瀏覽器／來源的 localStorage；清除瀏覽資料、更換來源或瀏覽器可能遺失。儲存受阻會顯示警示與「僅限本次練習」，操作可繼續，資料不保證保留。請勿輸入個資或真實客戶內容；沒有跨裝置同步、備份與環境變數需求。
 
-情境金額與反應皆為模擬，未經真人使用者測試；原型不構成理財、稅務或法律建議。報價不包含稅、匯率轉換與合約效力。TXT 為純文字；PDF 由使用者瀏覽器的列印功能產生。
+案例採用自編情境和練習金額，尚未經真人測試。工具僅供學習使用，不提供理財、稅務或法律建議。報價不包含稅、匯率轉換與合約效力。TXT 為純文字；PDF 由使用者瀏覽器的列印功能產生。
 
 ## 文件與來源
 

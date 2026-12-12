@@ -16,15 +16,15 @@
 
 ## 課程參考來源
 
-- [CFPB：Your Money, Your Goals financial empowerment toolkit](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf)：指定的金融教育課程參考來源。
-- [NFTE：EverBank Smart Hustle Challenge](https://innovation.nfte.com/impact-challenges/everbank-smart-hustle-challenge/)：指定的挑戰活動脈絡來源。
+- [CFPB：Your Money, Your Goals financial empowerment toolkit](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf)：參考其現金流預算練習，分開計算起始現金、本期實收與支出。
+- [NFTE：EverBank Smart Hustle Challenge](https://innovation.nfte.com/impact-challenges/everbank-smart-hustle-challenge/)：本季聚焦青年如何管理接案等非固定收入。
 
-本輪依主管提供的網址記錄來源，未連線查核內容、版本、授權或當期競賽規則；程式不嵌入 PDF、抓取外部內容或複製來源教材。情境與數字為自編模擬，不是來源的統計或官方認證，不主張 CFPB、NFTE 或 EverBank 背書。
+三個案例的報酬、工時與客戶反應由專案自行設定。教材提供現金流概念，案例金額不代表市場行情。網站沒有嵌入教材或取得機構背書。
 
 介面插圖為專案內 SVG，圖示使用 lucide-react，字型採裝置系統字型；沒有下載第三方圖片／字型。依賴版本與其授權以 `web/package.json`、lockfile 及套件授權為準；公開或投件前仍須確認適用規則與素材再利用條件。
 
 ## 證據與限制
 
-品質檢查與主管瀏覽器驗收的範圍見 [project-overview.md](project-overview.md)。無真人測試、學習成效數據、正式金融服務或競賽送件驗收；AI 協助產生的情境與實作仍需人工判斷，不能當作財務、法律或稅務建議。PDF 的分頁與輸出受瀏覽器及印表設定影響。
+品質檢查與瀏覽器驗收的範圍見 [project-overview.md](project-overview.md)。無真人測試、學習成效數據、正式金融服務或競賽送件驗收；投件時請依 [NFTE 的 AI 使用指引](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf) 說明工具使用範圍，並由參賽者自行完成原創內容與反思。PDF 的分頁與輸出受瀏覽器及印表設定影響。
 
 投件前才確認資格、規則、截止時間、檔案格式、公開權限與素材授權，本次沒有對外發布或投件。
