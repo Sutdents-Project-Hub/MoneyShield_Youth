@@ -4,6 +4,7 @@ import { BookOpen, Calculator, Globe2, RotateCcw, ShieldCheck } from "lucide-rea
 import { useEffect, useRef, useState } from "react";
 import { tr, type Localized } from "@/lib/scenarios";
 import { freshWorkspace, restoreWorkspace, storageKey } from "@/lib/storage";
+import { focusContent, useContentTransition } from "./navigation";
 import { Practice } from "./practice";
 import { QuoteTool } from "./quote-tool";
 
@@ -13,6 +14,7 @@ export default function Workspace() {
   const [storageError, setStorageError] = useState(false);
   const reset = useRef<HTMLDialogElement>(null);
   const mainTitle = useRef<HTMLElement>(null);
+  const content = useContentTransition(state.view);
   const l = (text: Localized) => tr(state.lang, text);
 
   useEffect(() => {
@@ -42,10 +44,18 @@ export default function Workspace() {
     return () => cancelAnimationFrame(frame);
   }, [ready, state]);
 
+  function focusMain() {
+    requestAnimationFrame(() => {
+      const title = mainTitle.current?.querySelector("h1");
+      if (title) title.tabIndex = -1;
+      focusContent(title ?? null);
+    });
+  }
+
   function selectView(view: typeof state.view) {
     if (state.view === view) return;
     update((current) => ({ ...current, view }));
-    requestAnimationFrame(() => mainTitle.current?.focus());
+    focusMain();
   }
 
   return (
@@ -67,7 +77,9 @@ export default function Workspace() {
 
       <main className="layout" id="main-content" tabIndex={-1} ref={mainTitle}>
         {storageError && <p className="storage-alert" role="status">{l(["瀏覽器無法儲存這次變更。你仍可操作，關閉或重新載入後可能遺失進度。", "Your browser could not save changes. You can keep working, but progress may be lost when you close or reload this tab."])}</p>}
-        {state.view === "practice" ? <Practice state={state} update={update} storageError={storageError} /> : <QuoteTool state={state} update={update} />}
+        <div ref={content} className="content-transition">
+          {state.view === "practice" ? <Practice state={state} update={update} storageError={storageError} /> : <QuoteTool state={state} update={update} />}
+        </div>
       </main>
 
       <footer className="footer layout">
@@ -83,7 +95,7 @@ export default function Workspace() {
           <button className="primary" onClick={() => {
             update(freshWorkspace());
             reset.current?.close();
-            requestAnimationFrame(() => mainTitle.current?.focus());
+            focusMain();
           }}>{l(["確認重設", "Confirm reset"])}</button>
         </div>
       </dialog>

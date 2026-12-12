@@ -2,6 +2,7 @@ import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Camera,
 import { useRef } from "react";
 import { ledger, scenarios, stages, tr, type Localized, type Language, type Scenario, type Choice, type Metrics } from "@/lib/scenarios";
 import { savePath, type Workspace } from "@/lib/storage";
+import { focusContent, useContentTransition } from "./navigation";
 import { DeskArt } from "./art";
 import { money, number, type Update } from "./shared";
 
@@ -94,7 +95,11 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
   const previousMetrics = comparison ? ledger(scenario, comparison) : null;
   const heading = useRef<HTMLHeadingElement>(null);
   const comparisonHeading = useRef<HTMLHeadingElement>(null);
-  const focusStage = () => requestAnimationFrame(() => heading.current?.focus());
+  const questionContent = useContentTransition(`${id}:${path.length}`);
+  const heroContent = useContentTransition(id);
+  const focusStage = (deliberate = false) => requestAnimationFrame(() => {
+    focusContent(heading.current, deliberate, questionContent.current?.querySelector("button"));
+  });
 
   function choose(choice: Choice) {
     update((current) => {
@@ -122,11 +127,11 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
       </div>
 
       <section className="case-hero" data-case={id} aria-labelledby="case-title">
-        <div className="hero-copy">
+        <div className="hero-copy content-transition" ref={heroContent}>
           <div className="case-kicker"><span className="case-number">0{index + 1}</span>{l(["接案情境", "PRACTICE CASE"])} <span aria-hidden="true">/</span> {l(scenario.kind)}</div>
           <h2 id="case-title">{l(scenario.title)}</h2>
           <p>{l(scenario.brief)}</p>
-          <button className="hero-link" onClick={focusStage}>{done ? l(["查看結果", "See results"]) : path.length ? l(["繼續練習", "Continue practice"]) : l(["開始抉擇", "Make your first choice"])} <ArrowDown size={16} /></button>
+          <button className="hero-link" onClick={() => focusStage(true)}>{done ? l(["查看結果", "See results"]) : path.length ? l(["繼續練習", "Continue practice"]) : l(["開始抉擇", "Make your first choice"])} <ArrowDown size={16} /></button>
         </div>
         <DeskArt scenario={id} />
       </section>
@@ -135,7 +140,10 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
         <span className="case-picker-label">{l(["選擇情境", "CASES"])}</span>
         {scenarios.map((item, itemIndex) => {
           const Icon = icons[itemIndex];
-          return <button key={item.id} aria-pressed={id === item.id} onClick={() => update((current) => ({ ...current, scenario: item.id }))}>
+          return <button key={item.id} aria-pressed={id === item.id} onClick={() => {
+            if (item.id === id) return;
+            update((current) => ({ ...current, scenario: item.id }));
+          }}>
             <Icon size={17} aria-hidden="true" /><span>{l(item.kind)}</span> {state.practice[item.id].path.length === 4 && <Check size={14} aria-label={l(["已完成", "Completed"])} />}
           </button>;
         })}
@@ -151,20 +159,22 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
               </li>
             ))}
           </ol>
-          <h2 id="decision-title" className="decision-title" tabIndex={-1} ref={heading}>{done ? l(["這一案的月底結果", "Your month-end outcome"]) : l(question)}</h2>
-          <p className="decision-context">{done ? l([`月底${cashLabel}為 ${money(lang, Math.abs(metrics.cash))}，另外有 ${money(lang, metrics.due)} 還沒收到。回到先前步驟，可以走另一條路。`, `${cashLabel} at month-end is ${money(lang, Math.abs(metrics.cash))}, with ${money(lang, metrics.due)} still outstanding. Revisit an earlier decision to try another path.`]) : context}</p>
-          {done && <p className="feedback">{feedback}</p>}
-          {!done && <div className="choices">
-            {options.map(([title, description], option) => (
-              <button className="choice" key={title} onClick={() => choose(option as Choice)}>
-                <span className="choice-letter">{option === 0 ? "A" : "B"}</span><span><strong>{title}</strong><small>{description}</small></span><ArrowRight className="choice-arrow" size={18} />
-              </button>
-            ))}
-          </div>}
-          {path.length > 0 && <div className="decision-actions">
-            <button className={done ? "primary" : "subtle"} onClick={() => rewind(done ? 0 : path.length - 1)}>{done ? <RotateCcw size={17} /> : <ArrowLeft size={17} />}{done ? l(["重玩這個情境", "Replay this case"]) : l(["回上一步並保存原路徑", "Go back and save this path"])}</button>
-            {previousMetrics && <button className="subtle" onClick={() => comparisonHeading.current?.focus()}><GitCompareArrows size={17} />{l(["比較路徑", "Compare paths"])}</button>}
-          </div>}
+          <div className="content-transition" ref={questionContent}>
+            <h2 id="decision-title" className="decision-title" tabIndex={-1} ref={heading}>{done ? l(["這一案的月底結果", "Your month-end outcome"]) : l(question)}</h2>
+            <p className="decision-context">{done ? l([`月底${cashLabel}為 ${money(lang, Math.abs(metrics.cash))}，另外有 ${money(lang, metrics.due)} 還沒收到。回到先前步驟，可以走另一條路。`, `${cashLabel} at month-end is ${money(lang, Math.abs(metrics.cash))}, with ${money(lang, metrics.due)} still outstanding. Revisit an earlier decision to try another path.`]) : context}</p>
+            {done && <p className="feedback">{feedback}</p>}
+            {!done && <div className="choices">
+              {options.map(([title, description], option) => (
+                <button className="choice" key={title} onClick={() => choose(option as Choice)}>
+                  <span className="choice-letter">{option === 0 ? "A" : "B"}</span><span><strong>{title}</strong><small>{description}</small></span><ArrowRight className="choice-arrow" size={18} />
+                </button>
+              ))}
+            </div>}
+            {path.length > 0 && <div className="decision-actions">
+              <button className={done ? "primary" : "subtle"} onClick={() => rewind(done ? 0 : path.length - 1)}>{done ? <RotateCcw size={17} /> : <ArrowLeft size={17} />}{done ? l(["重玩這個情境", "Replay this case"]) : l(["回上一步並保存原路徑", "Go back and save this path"])}</button>
+              {previousMetrics && <button className="subtle" onClick={() => focusContent(comparisonHeading.current, true)}><GitCompareArrows size={17} />{l(["比較路徑", "Compare paths"])}</button>}
+            </div>}
+          </div>
           <p className="scenario-note">{l(["本案為虛構練習情境，金額與客戶反應皆為情境設定。幣別為新臺幣。", "This is a fictional practice case. Amounts and client responses are scenario assumptions. Currency: TWD."])}</p>
         </section>
 

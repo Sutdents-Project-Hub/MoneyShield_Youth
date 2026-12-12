@@ -205,10 +205,16 @@ td:last-child { background: #eeeffc; }
 @media (max-width: 360px) {
   .intro-fields, .field-grid { grid-template-columns: minmax(0,1fr); }
 }
+/* Only content identity changes restart these short entrances; DOM nodes stay mounted. */
+.content-transition[data-transition="a"] { animation: content-in-a 160ms ease-out; }
+.content-transition[data-transition="b"] { animation: content-in-b 160ms ease-out; }
+@keyframes content-in-a { from { opacity: .65; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes content-in-b { from { opacity: .65; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   body, .quote-paper, .checklist { background: #fff; color: #000; }
   .topbar, .page-heading, .footer, .quote-inputs, .quote-exports, .skip, .storage-alert { display: none !important; }
   .layout { width: 100%; }
