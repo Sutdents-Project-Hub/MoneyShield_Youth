@@ -1,5 +1,7 @@
 # MoneyShield Youth
 
+[兩頁備賽報告 PDF](docs/brief.pdf) · [手機閱讀版](docs/brief.html) · [研究與驗證依據](docs/competition.md)
+
 幫助初次接案的青年練習報價、範圍變更與現金流決策的本機展示原型。階段：競賽／展示；目前不部署，未設定 Git remote。
 
 ## 已實作功能
