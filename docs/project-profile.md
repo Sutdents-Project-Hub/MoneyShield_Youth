@@ -20,7 +20,7 @@
 
 ## 元件
 
-- `web`：path=`web`，kind=`web`，framework=`Next.js`，package_manager=`pnpm`，quality=lint, build，technology_source=`specified`
+- `web`：path=`web`，kind=`web`，framework=`Next.js`，package_manager=`pnpm`，quality=lint, typecheck, test, build，technology_source=`specified`
 
 ## 功能領域
 
@@ -43,3 +43,7 @@
 ## 未決定事項
 
 - 目前沒有未決定事項
+
+## 實作狀態（2026-12-12）
+
+本機 Next.js 靜態原型已實作，品質檢查通過；bootstrap mode 保留原始 scaffold 記錄，不表示目前仍無程式。三情境、路徑比較、雙語、報價與匯出可展示，進度只存目前瀏覽器；無真人測試、未部署及未投件。詳見 [範圍與驗證](project-overview.md)。

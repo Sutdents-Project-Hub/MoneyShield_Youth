@@ -28,3 +28,11 @@
 ## 專案限制
 
 - 進度只存於本機，不收集個資或連接付費服務。
+
+## 目前實作（2026-12-12）
+
+- 單一 `web/` Next.js 靜態匯出，`app/page.tsx` 載入 client 工作區；沒有 API、伺服器資料庫或付款整合。
+- `app/practice.tsx` 呈現決策與比較，`app/quote-tool.tsx` 提供報價及本機匯出；`lib/scenarios.ts`、`lib/quote.ts`、`lib/storage.ts` 分別處理帳目、報價、狀態還原。
+- localStorage 是使用者可編輯且可能受阻的本機儲存，不能當可信任資料來源。還原會檢查結構、過濾歷程並重映射比較索引；報價輸入另外驗證。儲存錯誤不阻擋記憶體中的操作，但不保證重新載入後保留。
+- 下載使用瀏覽器 Blob，PDF 透過瀏覽器列印；不向外傳送內容。無環境變數或秘密需求，不需 Docker 或其他元件。
+- 詳細公式、精度與指令見 [web README](../web/README.md)。
