@@ -5,11 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { tr, type Localized } from "@/lib/scenarios";
 import { freshWorkspace, restoreWorkspace, storageKey } from "@/lib/storage";
 import { focusContent, useContentTransition } from "./navigation";
+import { freshBudget } from "./budget-practice";
 import { Practice } from "./practice";
 import { QuoteTool } from "./quote-tool";
 
 export default function Workspace() {
   const [state, update] = useState(freshWorkspace);
+  const [budget, setBudget] = useState(freshBudget);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const reset = useRef<HTMLDialogElement>(null);
@@ -78,7 +80,7 @@ export default function Workspace() {
       <main className="layout" id="main-content" tabIndex={-1} ref={mainTitle}>
         {storageError && <p className="storage-alert" role="status">{l(["瀏覽器無法儲存這次變更。你仍可操作，關閉或重新載入後可能遺失進度。", "Your browser could not save changes. You can keep working, but progress may be lost when you close or reload this tab."])}</p>}
         <div ref={content} className="content-transition">
-          {state.view === "practice" ? <Practice state={state} update={update} storageError={storageError} /> : <QuoteTool state={state} update={update} />}
+          {state.view === "practice" ? <Practice state={state} update={update} storageError={storageError} budget={budget} setBudget={setBudget} /> : <QuoteTool state={state} update={update} />}
         </div>
       </main>
 
@@ -94,6 +96,7 @@ export default function Workspace() {
           <button autoFocus className="secondary" onClick={() => reset.current?.close()}>{l(["取消", "Cancel"])}</button>
           <button className="primary" onClick={() => {
             update(freshWorkspace());
+            setBudget(freshBudget());
             reset.current?.close();
             focusMain();
           }}>{l(["確認重設", "Confirm reset"])}</button>

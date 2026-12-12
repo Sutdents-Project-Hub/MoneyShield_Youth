@@ -1,9 +1,10 @@
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Camera, Check, Clapperboard, GitCompareArrows, History, PencilRuler, RotateCcw, Wallet } from "lucide-react";
-import { useRef } from "react";
+import { useRef, type Dispatch, type SetStateAction } from "react";
 import { ledger, scenarios, stages, tr, type Localized, type Language, type Scenario, type Choice, type Metrics } from "@/lib/scenarios";
 import { savePath, type Workspace } from "@/lib/storage";
 import { focusContent, useContentTransition } from "./navigation";
 import { DeskArt } from "./art";
+import { BudgetPractice, freshBudget, type BudgetDraft } from "./budget-practice";
 import { money, number, type Update } from "./shared";
 
 const icons = [PencilRuler, Clapperboard, Camera];
@@ -71,7 +72,13 @@ function metricValue(lang: Language, metric: keyof Metrics, metrics: Metrics) {
   return money(lang, value);
 }
 
-export function Practice({ state, update, storageError }: { state: Workspace; update: Update; storageError: boolean }) {
+export function Practice({ state, update, storageError, budget, setBudget }: {
+  state: Workspace;
+  update: Update;
+  storageError: boolean;
+  budget: BudgetDraft;
+  setBudget: Dispatch<SetStateAction<BudgetDraft>>;
+}) {
   const { lang, scenario: id } = state;
   const l = (text: Localized) => tr(lang, text);
   const index = scenarios.findIndex((item) => item.id === id);
@@ -94,6 +101,7 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
   const comparison = baseline === null ? null : history[baseline];
   const previousMetrics = comparison ? ledger(scenario, comparison) : null;
   const heading = useRef<HTMLHeadingElement>(null);
+  const budgetHeading = useRef<HTMLHeadingElement>(null);
   const comparisonHeading = useRef<HTMLHeadingElement>(null);
   const questionContent = useContentTransition(`${id}:${path.length}`);
   const heroContent = useContentTransition(id);
@@ -111,6 +119,7 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
   }
 
   function rewind(step: number) {
+    setBudget(freshBudget());
     update((current) => {
       const attempt = current.practice[id];
       if (step >= attempt.path.length) return current;
@@ -142,6 +151,7 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
           const Icon = icons[itemIndex];
           return <button key={item.id} aria-pressed={id === item.id} onClick={() => {
             if (item.id === id) return;
+            setBudget(freshBudget());
             update((current) => ({ ...current, scenario: item.id }));
           }}>
             <Icon size={17} aria-hidden="true" /><span>{l(item.kind)}</span> {state.practice[item.id].path.length === 4 && <Check size={14} aria-label={l(["已完成", "Completed"])} />}
@@ -171,7 +181,8 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
               ))}
             </div>}
             {path.length > 0 && <div className="decision-actions">
-              <button className={done ? "primary" : "subtle"} onClick={() => rewind(done ? 0 : path.length - 1)}>{done ? <RotateCcw size={17} /> : <ArrowLeft size={17} />}{done ? l(["重玩這個情境", "Replay this case"]) : l(["回上一步並保存原路徑", "Go back and save this path"])}</button>
+              {done && <button className="primary" onClick={() => focusContent(budgetHeading.current, true)}>{l(["試做下月預算", "Try next month’s budget"])}<ArrowDown size={17} aria-hidden="true" /></button>}
+              <button className="subtle" onClick={() => rewind(done ? 0 : path.length - 1)}>{done ? <RotateCcw size={17} /> : <ArrowLeft size={17} />}{done ? l(["重玩這個情境", "Replay this case"]) : l(["回上一步並保存原路徑", "Go back and save this path"])}</button>
               {previousMetrics && <button className="subtle" onClick={() => focusContent(comparisonHeading.current, true)}><GitCompareArrows size={17} />{l(["比較路徑", "Compare paths"])}</button>}
             </div>}
           </div>
@@ -193,6 +204,8 @@ export function Practice({ state, update, storageError }: { state: Workspace; up
           <p className="cash-formula">{l(["實際時薪＝（議定總額－已付成本）÷ 工時，包含待收款。", "Effective hourly rate = (agreed total − costs paid) ÷ hours, including amounts still owed."])}</p>
         </aside>
       </div>
+
+      {done && <BudgetPractice lang={lang} metrics={metrics} draft={budget} setDraft={setBudget} heading={budgetHeading} />}
 
       {previousMetrics && comparison && <section className="comparison" aria-labelledby="comparison-title">
         <div className="comparison-head">
