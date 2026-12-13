@@ -135,7 +135,7 @@ export function Practice({ state, update, storageError, budget, setBudget }: {
   return (
     <>
       <div className="page-heading">
-        <div><h1>{l(["接案練習室", "Freelance Practice"])}</h1><p>{l(["接案收入與現金流練習。從報價、談範圍到收尾款，看看每一步怎麼改變手上的現金。", "Practice managing freelance income and cash flow, from quoting and negotiating scope to getting paid."])}</p></div>
+        <div><h1>{l(["青年接案現金流", "Cash Flow for Young Freelancers"])}</h1><p>{l(["從報價、談範圍到收尾款，練習看懂每一步怎麼改變手上的現金。", "Practice how quoting, negotiating scope, and getting paid change the cash you have on hand."])}</p></div>
         <span className="quiet-tag"><span />{storageError ? l(["僅限本次練習", "This session only"]) : l(["進度留在這個瀏覽器", "Progress stays in this browser"])}</span>
       </div>
 

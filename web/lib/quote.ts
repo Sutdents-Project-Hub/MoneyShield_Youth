@@ -25,12 +25,12 @@ export function validate(field: Field, value: string): number | null {
   return number;
 }
 
-function scaled(value: string) {
+export function scaled(value: string) {
   const [whole, fraction = ""] = value.trim().split(".");
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
 }
 
-function roundRatio(numerator: number, denominator: number) {
+export function roundRatio(numerator: number, denominator: number) {
   return Math.floor((numerator + denominator / 2) / denominator);
 }
 

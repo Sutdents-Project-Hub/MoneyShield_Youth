@@ -44,3 +44,9 @@
 草稿與理解題選擇由 `app/workspace.tsx` 在記憶體管理。切換語言及往返報價頁保留，重玩、換案、重設或重新載入會清空。沒有擴充 `moneyshield-youth:v1`，預算與議價不寫入歷程、報價或報價匯出檔。
 
 `lib/scenarios.ts` 的 `targetGaps` 分別算出議定金額超過預算及月底現金不足的部分，原有 `ledger` 計算不變。`lib/budget.ts` 的 `negotiatePayment` 先將待收款乘 95% 後四捨五入至整元，或保留原額，再交由 `nextMonthBudget` 試算。折讓已免付，不列入待收。`app/cash-worksheet.tsx` 使用同一套算式產生獨立的列印頁。支出或目標無效時不產生練習單。
+
+## 接案前現金流檢查（2026-12-13）
+
+`app/quote-tool.tsx` 將既有 `priceQuote` 結果帶入報價結果內的 `app/cash-check.tsx`。`lib/cash-check.ts` 將金額換為 TWD 整元或 USD 美分，按日排序並以固定同日順序計算現金餘額，另算最低訂金、上取整百分比與尾款安全到帳日。試算尾款日從開工日算起，公開報價的尾款期限從交付日算起。
+
+試算欄位由檢查元件在記憶體中管理，沒有新增 `Workspace` 或 localStorage 欄位。切換幣別、離開報價、重設或重載均清除試算。TXT 使用原報價結果與送出檢核，列印樣式隱藏整個試算區。

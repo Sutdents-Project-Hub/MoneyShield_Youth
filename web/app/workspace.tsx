@@ -33,7 +33,7 @@ export default function Workspace() {
 
   useEffect(() => {
     document.documentElement.lang = state.lang;
-    document.title = state.lang === "en" ? "MoneyShield Youth · Freelance Practice" : "MoneyShield Youth · 接案練習室";
+    document.title = state.lang === "en" ? "MoneyShield Youth · Cash Flow for Young Freelancers" : "MoneyShield Youth · 青年接案現金流";
     if (!ready) return;
     const frame = requestAnimationFrame(() => {
       try {
@@ -65,7 +65,7 @@ export default function Workspace() {
       <a className="skip" href="#main-content">{l(["跳至主要內容", "Skip to main content"])}</a>
       <header className="topbar">
         <div className="topbar-inner">
-          <button className="wordmark" onClick={() => selectView("practice")} aria-label={l(["MoneyShield Youth 接案練習室", "MoneyShield Youth Freelance Practice"])}>
+          <button className="wordmark" onClick={() => selectView("practice")} aria-label={l(["MoneyShield Youth 青年接案現金流", "MoneyShield Youth Cash Flow for Young Freelancers"])}>
             <span className="brand-icon"><ShieldCheck size={23} strokeWidth={2.1} /></span>
             <span>MoneyShield <strong>Youth</strong></span>
           </button>

@@ -3,6 +3,7 @@ import { fieldLimits, fields, priceQuote, type Field, type QuoteInput } from "@/
 import { tr, type Localized } from "@/lib/scenarios";
 import type { Workspace } from "@/lib/storage";
 import { money, number, type Update } from "./shared";
+import { CashCheck } from "./cash-check";
 
 const labels = {
   cost: ["直接成本", "Direct costs"],
@@ -84,7 +85,7 @@ export function QuoteTool({ state, update }: { state: Workspace; update: Update 
           <h2 id="quote-input-title">{l(["填寫案子的條件", "Set your project terms"])}</h2>
           <div className="field-grid intro-fields">
             <label className="field"><span>{l(["案名（選填）", "Project name (optional)"])}</span><input value={quote.title} maxLength={100} onChange={(event) => edit("title", event.currentTarget.value)} placeholder={l(["例：春季商品照", "e.g. Spring product photos"])} /></label>
-            <label className="field"><span>{l(["幣別", "Currency"])}</span><select value={quote.currency} onChange={(event) => edit("currency", event.currentTarget.value === "USD" ? "USD" : "TWD")}><option value="TWD">{l(["TWD · 新臺幣", "TWD · Taiwan dollar"])}</option><option value="USD">{l(["USD · 美元", "USD · US dollar"])}</option></select></label>
+            <div className="field"><label htmlFor="quote-currency">{l(["幣別", "Currency"])}</label><select id="quote-currency" value={quote.currency} onChange={(event) => edit("currency", event.currentTarget.value === "USD" ? "USD" : "TWD")}><option value="TWD">{l(["TWD · 新臺幣", "TWD · Taiwan dollar"])}</option><option value="USD">{l(["USD · 美元", "USD · US dollar"])}</option></select></div>
           </div>
           <fieldset><legend>{l(["工時與成本", "Time and costs"])}</legend><div className="field-grid">{fields.slice(0, 5).map(field)}</div></fieldset>
           <fieldset><legend>{l(["付款方式", "Payment terms"])}</legend><div className="field-grid">{fields.slice(5).map(field)}</div></fieldset>
@@ -104,6 +105,7 @@ export function QuoteTool({ state, update }: { state: Workspace; update: Update 
             <button className="primary" onClick={download} disabled={!result}><Download size={17} />{l(["下載 TXT", "Download TXT"])}</button>
             <button className="secondary" onClick={() => window.print()} disabled={!result}><Printer size={17} />{l(["列印／PDF", "Print / PDF"])}</button>
           </div>
+          <CashCheck lang={lang} quote={quote} result={result} />
           <section className="checklist" aria-labelledby="checklist-title">
             <div className="checklist-head"><ClipboardList size={20} /><h3 id="checklist-title">{checklistTitle}</h3><span>{state.checklist.filter(Boolean).length} / 4</span></div>
             {checklist.map((item, index) => <label className="check-item" key={item[1]}>
