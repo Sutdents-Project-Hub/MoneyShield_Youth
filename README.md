@@ -2,7 +2,7 @@
 
 [兩頁備賽報告 PDF](docs/brief.pdf) · [手機閱讀版](docs/brief.html) · [研究與驗證依據](docs/competition.md)
 
-青年接案現金流的本機展示原型，幫助初次接案者練習報價、範圍變更與收款決策。階段：競賽／展示；目前不部署，未設定 Git remote。
+青年接案現金流的本機展示原型，幫助初次接案者練習報價、範圍變更與收款決策。[原始碼](https://github.com/Sutdents-Project-Hub/MoneyShield_Youth)已公開，網站尚未部署。
 
 ## 已實作功能
 
