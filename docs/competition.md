@@ -1,8 +1,8 @@
-# MoneyShield Youth｜NFTE 競賽研究與送件準備
+# MoneyShield Youth｜NFTE 競賽研究與展示
 
-本文件整理 2026–27 NFTE World Series of Innovation（WSI）Impact League 的研究、展示與送件資料。賽事資料查核日期為 2026 年 12 月 13 日。
+本案已完成 2026–2027 NFTE World Series of Innovation（WSI）Impact League 報名。現有資料未提供入圍、評審成績或真人試辦結果。研究、展示流程與當季規則整理如下，規則查核日期為 2026 年 12 月 13 日。
 
-**先讀兩頁摘要**　[列印 PDF](brief.pdf) · [手機閱讀](brief.html)　｜　第一頁看需求與做法，第二頁看試辦、成本及學生自測。
+**先讀兩頁摘要**　[列印 PDF](brief.pdf) · [手機閱讀](brief.html)　｜　第一頁看需求與做法，第二頁看試辦規劃、成本估算及學生自測。
 
 ## 選題與使用情境
 
@@ -117,9 +117,9 @@ Chromium 檢查以第 14 天支出 3,000 元、第 21 天收尾款為條件。�
 - 若日後能追蹤，隔一週再換情境，檢查是否能口頭解釋「報價高不代表今天付得出來」。若學生仍把待收算入現金，優先改善時間軸及文案。
 - 目前僅有軟體運算和操作驗收。即時答對、重玩次數或預算表的金額都不能證明長期能力提升或收入增加。
 
-## 送件資料
+## 2026–2027 賽季送件規則（歷史查考）
 
-初賽以[線上參賽表](https://wsi.awardsplatform.com/)書面作答，可用[官方離線表格](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)起草。五部分共八題，另填 My Team。
+當季初賽採線上書面作答。表格分為五部分、共八題，另有隊伍資料欄。[線上參賽平台](https://wsi.awardsplatform.com/) · [官方離線表格](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
 
 | 部分 | 作答內容 |
 |---|---|
@@ -129,14 +129,14 @@ Chromium 檢查以第 14 天支出 3,000 元、第 21 天收尾款為條件。�
 | IV | 6. 適合的支持單位類型。7. 如何取得支持及維持運作。 |
 | V | 8. 實際學到什麼，以及下一個想探究的問題。 |
 
-初賽圖片選填且不計分。可並列第 7 天與第 21 天入帳，標出相同的月底餘額及不同的月中餘額，並註明金額為練習設定。各題前十名另交一分鐘提案影片，下一輪評審同看原提案與影片。
+依當季規則，初賽圖片選填且不計分，各題前十名另交一分鐘提案影片，下一輪評審同看原提案與影片。圖片構想是並列第 7 天與第 21 天入帳，標出相同的月底餘額及不同的月中餘額，並註明金額為練習設定。
 
-### 報名檢查清單
+### 當季參賽條件與揭露規定
 
-- 核對 Impact League 年齡 13–24 歲、每隊 1–4 人、每隊每題一件。未滿 18 歲由家長或法定監護人代為閱讀並同意。作品須原創、未投過 WSI，並確認素材使用權與出鏡同意。[參賽協議](https://innovation.nfte.com/participation-agreement/)
-- 選擇支援的作答語言，含英文、西班牙文、簡體中文、阿拉伯文和印地文。初審以書面作答。評審看得到隊名與選交圖片，截圖使用無個資的練習資料。[社群執行指南第 6–9 頁](https://innovation.nfte.com/wp-content/uploads/2026/09/WSI_Community_Implementation_Guide_ENG_2026.pdf#page=6)
-- 參賽指南第 3 頁提到同帳號可管理多件，第 11 頁 FAQ 提到每件需不同電郵。以平台或主辦確認實際作法。登入後的字數、附件大小、圖檔及決賽影片規格仍待核實。
-- 依 NFTE 規定據實揭露所用工具、用途與使用範圍，並確認送件內容符合學生原創性要求。[NFTE AI 使用指南第 11 頁](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf#page=11)
+- Impact League 規定年齡 13–24 歲、每隊 1–4 人、每隊每題一件。未滿 18 歲由家長或法定監護人代為閱讀並同意。送件時作品須為原創且未曾投過 WSI，也要確認素材使用權與出鏡同意。[參賽協議](https://innovation.nfte.com/participation-agreement/)
+- 支援的作答語言包含英文、西班牙文、簡體中文、阿拉伯文和印地文。初審以書面作答。評審看得到隊名與選交圖片，截圖使用無個資的練習資料。[社群執行指南第 6–9 頁](https://innovation.nfte.com/wp-content/uploads/2026/09/WSI_Community_Implementation_Guide_ENG_2026.pdf#page=6)
+- 參賽指南第 3 頁提到同帳號可管理多件，第 11 頁 FAQ 提到每件需不同電郵。兩處說明有差異。這份紀錄未核實平台的實際作法，也未核實登入後的字數、附件大小、圖檔及決賽影片規格。
+- NFTE 要求據實揭露所用工具、用途及使用範圍，送件內容須符合學生原創性要求。[NFTE AI 使用指南第 11 頁](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf#page=11)
 
 ## 如果下一屆只拿到這份教材
 
@@ -148,4 +148,4 @@ Chromium 檢查以第 14 天支出 3,000 元、第 21 天收尾款為條件。�
 
 先選一種願意接受的付款方式。把必要支出從 1,350 元改為 1,351 元，再試 6,000 元。根據結果寫一條判斷原則，換成剪輯案找反例。若原則失效，你會改談哪個條件，還缺哪項資料？
 
-可記下原先的判斷、實際觀察、因此保留或調整的做法及下一個驗證問題。第 V 部分以學生自己的實際經驗作答。
+可記下原先的判斷、實際觀察、因此保留或調整的做法及下一個驗證問題。當季書面提案的第 V 部分著重學生自己的實際經驗。

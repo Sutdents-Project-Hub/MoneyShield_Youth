@@ -7,6 +7,7 @@
 - Project slug：`moneyshield-youth`
 - Local Docker Compose project：`moneyshield_youth`
 - Stage：`competition`
+- 競賽狀態：已完成 NFTE WSI 2026–2027 報名，入圍及成績資訊未提供。
 - Product type：`web`
 - Bootstrap mode：`scaffold`
 - Deployment：`none`
@@ -46,4 +47,4 @@
 
 ## 實作狀態（2026-12-13）
 
-本機 Next.js 靜態原型已實作，品質檢查通過；bootstrap mode 保留原始 scaffold 記錄，不表示目前仍無程式。三情境、路徑比較、雙語、報價、接案前現金流檢查與匯出可展示，進度只存目前瀏覽器；無真人測試、未部署及未投件。詳見 [範圍與驗證](project-overview.md)。
+本機 Next.js 靜態原型已實作，品質檢查通過；bootstrap mode 保留原始 scaffold 記錄，不表示目前仍無程式。三情境、路徑比較、雙語、報價、接案前現金流檢查與匯出可展示，進度只存目前瀏覽器；無真人測試，網站尚未部署。詳見 [範圍與驗證](project-overview.md)。
