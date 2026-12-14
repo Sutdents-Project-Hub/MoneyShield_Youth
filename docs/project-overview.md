@@ -1,42 +1,48 @@
-# 專案範圍與驗證
+# Project Scope and Verification
 
-MoneyShield Youth 是供初次接案青年練習現金流決策的競賽／展示原型，提供繁體中文與英文。目標是讓使用者辨別議定報酬、實收、待收、成本、現金與工時之間的關係；教育效果尚未經真人測試。
+MoneyShield Youth is a competition and demonstration prototype for young people taking their first freelance jobs. New workspaces open in English, with a switch to Traditional Chinese. The exercises show how the agreed fee, payments received, outstanding balances, costs, cash, and hours worked affect each other. Educational outcomes remain untested with participants.
 
-本案已完成 NFTE WSI 2026–2027 報名，入圍及成績資訊未提供。
+MoneyShield Youth is registered for NFTE WSI 2026–2027. Finalist status and scores are unavailable.
 
-## 已實作範圍
+## Implemented Features
 
-- 插畫、剪輯、攝影各四步：報價、40% 訂金、範圍變更與延後收款。
-- 隨選擇更新帳目、回到先前步驟、保留不同路徑並比較；歷程與進度依情境分開。
-- 各案都列出客戶預算與月底現金門檻，走完四步可檢查超支和現金差額，回頭試不同組合。門檻只用於練習，不改變舊紀錄。
-- 完成路徑後，帶入月底現金及待收餘額。可比較第 7 天、第 21 天和整月未收款，調整第 14 天必要支出及月底儲蓄目標，回答理解題。客戶議價另可比較提早收尾款的代價，與預算共用支出和儲蓄目標。列印版可供手算。下月試算不寫入本機儲存。
-- TWD／USD 自訂報價、輸入驗證、修改輪次、訂金與尾款期限、檢核表、TXT 與列印／PDF。報價結果內另有可展開的接案前現金流檢查，試算付款時點、最低訂金與最晚安全尾款日。試算資料僅在當前報價頁使用。
-- 本機儲存、損毀資料還原、儲存受阻提示、確認重設與中英切換。
+- Make four decisions in each of three cases: Illustration, Video editing, and Photography. Each case covers quoting, a 40% deposit option, a scope change, and a payment delay.
+- See the ledger update after each choice, go back to earlier steps, save different paths, and compare them. Each case keeps its own history and progress.
+- Work within a client budget and aim for a month-end cash target. After all four decisions, check for a fee over the budget or a cash shortfall, then try different combinations. These practice targets leave existing saved paths intact.
+- Carry month-end cash and outstanding payments into **Next month’s budget**. Compare payment on day 7, on day 21, or after the month ends. Change the **Day 14 essential expense** and **Month-end savings goal**, and answer a comprehension question. **Client negotiation** uses the same expense and savings goal to compare the cost of getting paid earlier. A printable worksheet supports hand calculations. These exercises stay out of local storage.
+- Use **Quote Builder** to create a validated TWD or USD quote with revision rounds, a deposit, a balance deadline, a checklist, a TXT download, and browser printing or PDF. Expand **Pre-project Cash Flow Check** in the quote results to test payment timing, the minimum deposit, and the latest safe day to receive the balance. Those inputs stay on the current quote page.
+- Save progress locally, recover from corrupt data, see a warning if storage is blocked, confirm before resetting, and switch between Traditional Chinese and English.
 
-## 實際驗證（2026-12-12）
+## Verification Record for December 12, 2026
 
-在 Node.js 24.16.0 與 pnpm 11.16.0 下，使用本機快取執行 `pnpm install --offline --frozen-lockfile` 後，lint、型別檢查、19 項單元測試與靜態建置均通過。三個情境共 48 條完整路徑，均核對已收、未收、成本及現金餘額。
+The December 12 checks used Node.js 24.16.0 and pnpm 11.16.0 after a local-cache installation with `pnpm install --offline --frozen-lockfile`. Lint, type checking, 19 unit tests, and the static build passed. The checks covered payments received, outstanding amounts, costs, and cash balances across all 48 complete paths in the three cases.
 
-使用 Playwright 與 Chrome 檢查 320、390、768、1024 及 1440 px 寬的中英文首頁。在 390 與 1440 px 首頁執行 axe-core 掃描，未發現所測規則的違規項目。另測試剪輯案決策比較、報價欄位驗證、TXT 下載、列印樣式、重設和重新載入。停用瀏覽器儲存時，繁中頁面顯示「僅限本次練習」，仍可操作。
+Playwright and Chrome checked the Traditional Chinese and English home screens at 320, 390, 768, 1024, and 1440 px. An axe-core scan found no violations of the rules checked on the home screen at 390 and 1440 px. Additional checks covered path comparison in Video editing, quote validation, TXT downloads, print styles, resetting, and reloading. With browser storage disabled, the Traditional Chinese screen displayed the localized **This session only** label and the workspace remained usable.
 
-## 雙重目標與議價驗收（2026-12-13）
+## Dual Targets and Negotiation Verification for December 13, 2026
 
-29 項單元測試通過。三案分別有 5、3、4 條路徑可同時達標，全部選 B 均超出客戶預算。Chromium 實測插畫全 A，尾款 4,600 元折讓後收 4,370 元，少收 230 元，第 14 天支出後餘 2,720 元。重試改選全額不會更動原先保存的帳目。支出超過上限會移除練習單並停用列印。繁中及英文 A4 練習單皆為一頁，含支出 100,000 元的英文案例。未驗證實體印表機。
+The 29 unit tests passed. In Illustration, Video editing, and Photography, 5, 3, and 4 paths, respectively, met both targets. Choosing B at all four steps exceeded the client's budget in each case. In Chromium, the all-A Illustration path had an outstanding payment of TWD 4,600. The discounted payment was TWD 4,370, a TWD 230 reduction, leaving TWD 2,720 after the day 14 expense. Retrying the negotiation and selecting full payment left the original saved ledger intact. An expense above the limit removed the worksheet and disabled its print button. The English and Traditional Chinese worksheets each printed to a single A4 page, including the English example with a TWD 100,000 expense. Physical printers remain untested.
 
-## 下月預算驗收（2026-12-13）
+## Next Month’s Budget Verification for December 13, 2026
 
-單元測試涵蓋三案共 48 條完整路徑，每條比較三種入帳情況，另測零元、負餘額、目標上限和無效金額。以 Chromium 驗證插畫案四步皆選 A，第 14 天支出 3,000、目標 1,000 元。第 7 天與第 21 天收款，月底都餘 2,950 元，晚收在第 14 天有 1,650 元缺口。整月未到帳則月底仍缺 1,650 元。只把訂金改為 40% 後，第 21 天收款的月中餘額為 190 元。明細見[展示算例](competition.md)。
+The unit tests covered three payment timings for each of the 48 complete paths across the three cases. They also covered zero amounts, negative balances, the savings cap, and invalid amounts. A Chromium check used all A choices in Illustration, a day 14 expense of TWD 3,000, and a savings goal of TWD 1,000. Both day 7 and day 21 payments left TWD 2,950 at month-end. Day 21 payment left a TWD 1,650 shortfall on day 14. When payment failed to arrive that month, the TWD 1,650 shortfall persisted through month-end. Changing only the deposit to 40% produced a positive day 14 balance of TWD 190 with payment on day 21. See the [demo walkthrough](competition.md#reproducible-demo).
 
-驗證中英文、錯誤輸入隱藏結果、理解題重答、切換及重玩。以 390px 繁中及 320px 英文掃描結果頁，axe-core 在這兩個條件未發現違規。尚未實測其他瀏覽器與實際輔助科技。
+The checks covered both languages, hiding results for invalid inputs, retrying the comprehension question, switching cases, and replaying. axe-core found no violations on the results page at 390 px in Traditional Chinese and 320 px in English under the tested conditions. Other browsers and actual assistive technology remain untested.
 
-## 接案前現金流檢查驗證（2026-12-13）
+## Pre-project Cash Flow Check Verification for December 13, 2026
 
-36 項單元測試、lint、型別檢查與靜態建置通過。Chromium 在 320、390 與 1440 px 測試繁中與英文。以 2,500 元可用現金、1,150 元直接成本、4,600 元案款、第 14 天支出 3,000 元及第 21 天尾款，得到最低晚收訂金 1,650 元，整數比例 36%。40% 訂金時第 14 天餘 190 元。0% 時第 14 天將短缺 1,650 元，須在支出前先收到尾款。改為同日先收尾款再支出，當天餘 2,950 元。
+The 36 unit tests, lint, type checking, and static build passed. Chromium checked both languages at 320, 390, and 1440 px. With TWD 2,500 in available cash, TWD 1,150 in direct costs, a TWD 4,600 fee, a TWD 3,000 expense on day 14, and the balance arriving on day 21, the minimum deposit was TWD 1,650, or 36% when rounded up to a whole percent. A 40% deposit left TWD 190 on day 14. With a 0% deposit, there was a TWD 1,650 shortfall on day 14 unless the balance arrived before the expense. When the balance arrived earlier on that same day, TWD 2,950 remained after the expense.
 
-確認試算資料從 localStorage、TXT 和 PDF 排除。試算收合及中英切換會保留資料，切換幣別、離開報價、重設或重載均重設。驗證包含 TWD 整元、USD 美分、0、總收款不足、同日順序、金額上限、必填欄位空白與超限日期。詳細操作見 [web README](../web/README.md)。
+The checks verified that the inputs stayed out of `localStorage`, TXT downloads, and PDFs. Collapsing the check or switching languages preserved its inputs. Changing currency, leaving the Quote Builder, resetting, or reloading cleared them. The tests covered whole TWD, USD cents, zero amounts, insufficient funds even with full payment, same-day transaction order, maximum amounts, blank required fields, and dates beyond the limit. See the [web README](../web/README.md) for instructions.
 
-## 邊界與剩餘限制
+## Limits and Open Questions
 
-無真人測試；所有情境與數字是虛構示範，不代表市場行情、實際收款保證或教育成效。沒有帳號、付款、稅務、合約、匯率、跨裝置同步或後端。禁止收集個資與連接付費服務，接案前試算允許自訂金額、比率與天數，無須輸入客戶資料。原始碼已公開，網站尚未部署。
+The prototype has yet to be tested with participants. All scenarios and amounts are fictional, with no evidence of market rates, payment reliability, or learning gains. The app has no accounts, payments, tax calculations, contracts, exchange rates, cross-device sync, or backend. It collects no personal information and connects to no paid services. The cash flow check requires only amounts, percentages, and days. The source code is public. The site awaits deployment.
 
-課程來源、展示流程及當季送件規則見[競賽研究](competition.md)。
+See the [competition research](competition.md) for lesson sources, the demonstration, and the season's submission rules.
+
+## English edition checks (December 14, 2026)
+
+Lint, type checking, all 37 unit tests and the static build passed. With the browser locale set to Traditional Chinese, a fresh Chrome session opened in English at viewport widths of 320 and 1440 pixels. Switching to Traditional Chinese worked at both widths without horizontal overflow. The selected language survived an immediate reload when browser storage was available. When writes were blocked, the session-only notice appeared in both languages and a reload returned to English. The default TXT quote was in English.
+
+At a 390-pixel viewport, Chrome exported the cash flow worksheet after four A choices in the illustration case in English on one A4 page. These checks cover browser output only. Physical printing and participant outcomes remain unverified.

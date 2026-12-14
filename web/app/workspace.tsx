@@ -35,14 +35,14 @@ export default function Workspace() {
     document.documentElement.lang = state.lang;
     document.title = state.lang === "en" ? "MoneyShield Youth · Cash Flow for Young Freelancers" : "MoneyShield Youth · 青年接案現金流";
     if (!ready) return;
-    const frame = requestAnimationFrame(() => {
-      try {
-        window.localStorage.setItem(storageKey, JSON.stringify(state));
-        setStorageError(false);
-      } catch {
-        setStorageError(true);
-      }
-    });
+    // Persist before the next paint so a quick reload keeps the selected language.
+    let failed = false;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      failed = true;
+    }
+    const frame = requestAnimationFrame(() => setStorageError(failed));
     return () => cancelAnimationFrame(frame);
   }, [ready, state]);
 

@@ -3,6 +3,13 @@ import { test } from "node:test";
 import { ledger, scenarios, type Choice } from "../lib/scenarios.ts";
 import { freshWorkspace, restoreWorkspace, savePath } from "../lib/storage.ts";
 
+test("new workspaces open in English and honor saved language choices", () => {
+  assert.equal(restoreWorkspace(null).lang, "en");
+  for (const lang of ["zh-TW", "en"]) {
+    assert.equal(restoreWorkspace(JSON.stringify({ ...freshWorkspace(), lang })).lang, lang);
+  }
+});
+
 test("fresh workspaces do not share mutable progress, quote or checklist", () => {
   const first = freshWorkspace();
   first.practice.illustration.path.push(1);
@@ -73,7 +80,7 @@ test("corrupt fields are filtered and baseline tracks original history indices",
     quote: { currency: "EUR", title: "x".repeat(120), cost: 500, hours: "9".repeat(30) },
     checklist: [true, 1, "true", false, true],
   }));
-  assert.equal(restored.lang, "zh-TW");
+  assert.equal(restored.lang, "en");
   assert.equal(restored.scenario, "illustration");
   assert.equal(restored.view, "practice");
   assert.deepEqual(restored.practice.illustration, { path: [], history: [[0], [1, 1]], baseline: 1 });

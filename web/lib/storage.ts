@@ -14,7 +14,7 @@ export type Workspace = {
 const freshPractice = (): Practice => ({ path: [], history: [], baseline: null });
 
 export const freshWorkspace = (): Workspace => ({
-  lang: "zh-TW", scenario: "illustration", view: "practice",
+  lang: "en", scenario: "illustration", view: "practice",
   practice: { illustration: freshPractice(), editing: freshPractice(), photography: freshPractice() },
   quote: { ...defaultQuote }, checklist: [false, false, false, false],
 });
@@ -44,7 +44,7 @@ export function restoreWorkspace(raw: string | null): Workspace {
     return state;
   }
 
-  if (data.lang === "en") state.lang = "en";
+  if (data.lang === "zh-TW") state.lang = "zh-TW";
   if (data.view === "quote") state.view = "quote";
   const selected = scenarios.find((scenario) => scenario.id === data.scenario);
   if (selected) state.scenario = selected.id;

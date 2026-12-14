@@ -1,50 +1,52 @@
-# 學生專案 Profile
+# Student Project Profile
 
-## 基本資訊
+## Project Details
 
-- Project name：MoneyShield Youth
-- Repository name：`MoneyShield_Youth`
-- Project slug：`moneyshield-youth`
-- Local Docker Compose project：`moneyshield_youth`
-- Stage：`competition`
-- 競賽狀態：已完成 NFTE WSI 2026–2027 報名，入圍及成績資訊未提供。
-- Product type：`web`
-- Bootstrap mode：`scaffold`
-- Deployment：`none`
-- Team collaboration：`true`
-- Technology policy：未指定時採公司技術基線
-- Structure exception：無；使用固定 component root
+| Field | Value |
+|---|---|
+| Project name | MoneyShield Youth |
+| Repository name | `MoneyShield_Youth` |
+| Project slug | `moneyshield-youth` |
+| Local Docker Compose project | `moneyshield_youth` |
+| Stage | `competition` |
+| Competition status | Registered for NFTE WSI 2026–2027. Finalist status and scores are unavailable. |
+| Product type | `web` |
+| Bootstrap mode | `scaffold` |
+| Deployment | `none` |
+| Team collaboration | `true` |
+| Technology policy | Use the company baseline wherever the project specifies no technology. |
+| Structure exception | None. The project uses the standard component root layout. |
 
-## 摘要
+## Purpose
 
-幫助初次接案的青年練習報價、訂金與尾款時點等現金流決策。
+Help first-time freelancers practice cash flow decisions about quotes, deposits, and when to collect the final payment.
 
-## 元件
+## Component
 
-- `web`：path=`web`，kind=`web`，framework=`Next.js`，package_manager=`pnpm`，quality=lint, typecheck, test, build，technology_source=`specified`
+The web frontend uses `path=web`, `kind=web`, `framework=Next.js`, `package_manager=pnpm`, and `technology_source=specified`. Its quality checks are lint, typecheck, test, and build.
 
-## 功能領域
+## Features
 
-- 接案情境
-- 客戶預算和現金雙目標、下月預算、儲蓄與尾款折讓比較，附雙語紙本練習單
-- TWD／USD 報價工具及接案前現金流檢查
+- Freelance case simulations.
+- Client budget and cash targets, next month's budget, savings, and a comparison of discounted early payment with full payment later. Includes a bilingual printable worksheet.
+- TWD and USD Quote Builder with a Pre-project Cash Flow Check.
 
-## 專案限制
+## Project Constraints
 
-- 進度只存於本機，不收集個資或連接付費服務。
+- Progress stays in the current browser. The project collects no personal information and connects to no paid services.
 
-## 關注事項
+## Design Considerations
 
-- 練習案例使用虛構資料，區分實收、待收與資金缺口。下月預算與報價內的接案前現金流檢查僅供本輪試算；後者可自訂條件，無須填客戶資料。
+- Fictional cases distinguish money already received, money still owed, and cash shortfalls. Next month's budget and the Pre-project Cash Flow Check are temporary calculations. The cash flow check accepts custom terms without requiring client information.
 
-## 假設
+## Assumptions
 
-- 繁體中文與英文介面。
+- The interface is available in Traditional Chinese and English.
 
-## 未決定事項
+## Open Questions
 
-- 試辦方式與學習成效仍待驗證，詳見[競賽研究](competition.md)。
+- How to run a classroom pilot and whether the exercise improves learning remain open. See the [competition research](competition.md).
 
-## 實作狀態（2026-12-13）
+## Implementation as of December 13, 2026
 
-本機 Next.js 靜態原型已實作，品質檢查通過；bootstrap mode 保留原始 scaffold 記錄，不表示目前仍無程式。三情境、路徑比較、雙語、報價、接案前現金流檢查與匯出可展示，進度只存目前瀏覽器；無真人測試，網站尚未部署。詳見 [範圍與驗證](project-overview.md)。
+The local Next.js static prototype passed its quality checks. The `scaffold` bootstrap setting records how the project started. The prototype can demonstrate all three scenarios, path comparison, both languages, quoting, the Pre-project Cash Flow Check, and exports. Progress stays in the current browser. Participant testing and site deployment remain pending. See [Project Scope and Verification](project-overview.md).

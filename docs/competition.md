@@ -1,151 +1,151 @@
-# MoneyShield Youth｜NFTE 競賽研究與展示
+# MoneyShield Youth | NFTE Competition Research and Demo
 
-本案已完成 2026–2027 NFTE World Series of Innovation（WSI）Impact League 報名。現有資料未提供入圍、評審成績或真人試辦結果。研究、展示流程與當季規則整理如下，規則查核日期為 2026 年 12 月 13 日。
+MoneyShield Youth is registered for the 2026–2027 NFTE World Series of Innovation (WSI) Impact League. Finalist status and judges' scores are unavailable. No pilot with participants has been conducted. The season rules below were checked on December 13, 2026.
 
-**先讀兩頁摘要**　[列印 PDF](brief.pdf) · [手機閱讀](brief.html)　｜　第一頁看需求與做法，第二頁看試辦規劃、成本估算及學生自測。
+The two-page brief explains the problem and the approach on page 1. Page 2 covers the proposed pilot, estimated costs, and an exercise students can try on their own. [Print the PDF](brief.pdf) · [Download the HTML file for offline reading](brief.html)
 
-## 選題與使用情境
+## Challenge and Audience
 
-選 [EverBank Smart Hustle Challenge](https://innovation.nfte.com/impact-challenges/everbank-smart-hustle-challenge/)。本季聚焦創業、自由接案與其他非固定收入的規劃及決策，官方連結 SDG 4 優質教育，特別提及 4.7，以及如何照顧沒有銀行帳戶、手機或穩定網路的學生。
+The project addresses the [EverBank Smart Hustle Challenge](https://innovation.nfte.com/impact-challenges/everbank-smart-hustle-challenge/). This season focuses on planning and making decisions with irregular income from entrepreneurship, freelancing, and other sources. The challenge connects to Sustainable Development Goal (SDG) 4, Quality Education, especially target 4.7, and asks how to include students without a bank account, a phone, or reliable internet.
 
-**設計情境**　一位第一次替咖啡店畫插圖的學生交了稿，客戶同意付 4,600 元，但到下個月才會匯款。第 14 天有 3,000 元必要支出。報價相同、月底餘額也相同，為什麼仍有可能付不出錢？
+A student finishes a first illustration job for a café. The client agrees to pay TWD 4,600 but plans to transfer it the following month. The student has a TWD 3,000 essential expense on day 14. How can two payment schedules with the same fee and the same month-end balance leave the student with different amounts to spend when the bill is due?
 
-優先服務臺灣 16–24 歲、剛開始以插畫、剪輯或攝影換取不定期報酬的青年。可由設計社團或職涯課帶領，不需要開戶、信用評分或提供真實帳目。這是待驗證的教育情境。先把收款時間、工作成本與儲蓄講清楚，未提供稅額試算、投資、借貸或合約服務。
+The prototype is designed first for 16- to 24-year-olds in Taiwan who are starting to earn irregular income from illustration, video editing, or photography. A design club or career class could lead the exercise. It requires no bank account, credit score, or real financial records. The proposed teaching setting still needs testing. The exercise focuses on payment timing, work costs, and savings. It offers no tax estimates, investment or lending services, or contracts.
 
-## 報價前先問，哪一天不能缺錢？
+## Before You Quote, Which Day Can You Least Afford to Be Short?
 
-一篇[剪輯新手公開訪談](https://vocus.cc/article/6563606dfd897800013fb23b)記下剛接案時的兩個難處，客戶反覆要求修改，創作者不熟悉加價協商，交件後又被欠尾款。這是已刊出的當事人經驗，受訪者回顧職涯時已 26 歲，初次接案的確切年齡未核實。與南應科大學生及平台資料合讀，能辨別「工時增加」「錢晚到」「根本沒到」三種處境，不能將遲付或誤判的比例推廣到 16–24 歲。
+In a public interview, a video editor recalled two problems when starting out. Clients kept asking for revisions, and the editor was unfamiliar with negotiating extra fees. After delivery, the final payment was also withheld. The editor was 26 when reflecting on this experience. The exact age at the first freelance job is unverified. Read alongside the experience of a Tainan University of Technology student and a platform's payout rules, this account helps distinguish three situations: work takes longer, money arrives late, or money never arrives. The examples give no rate of late payments or budgeting errors among 16- to 24-year-olds. [Interview with a video editor](https://vocus.cc/article/6563606dfd897800013fb23b)
 
-在「報價工具」填直接成本 1,150，再打開「接案前現金流檢查」，議定總額 4,600、可用現金 2,500、額外支出 3,000、支出日 14、尾款日 21。金額為自編新臺幣。把訂金暫改為 0%，看最晚收款日，再分別試算下表。私人數字不用寫進給客戶的報價。
+In **Quote Builder**, set **Direct costs** to 1,150, then expand **Pre-project Cash Flow Check**. Set **Agreed project fee** to 4,600, **Cash available before work** to 2,500, **Extra expense** to 3,000, **Extra expense day** to 14, and **Balance arrival day** to 21. These are fictional amounts in TWD. Set **Deposit to test (%)** to 0 to see the latest safe payment day, then try each option below. The private figures stay out of the quote you share with the client.
 
-| 談判方案 | 開工前先收 | 第 14 天付完後 | 可以怎麼談 |
+| Terms to propose | Collect upfront (TWD) | After the day 14 expense (TWD) | What to discuss |
 |---|---:|---:|---|
-| 零訂金 | 0 | 缺 1,650 | 尾款最晚在第 14 天支出**之前**可用，同日稍晚入帳仍會缺錢 |
-| 35% | 1,610 | 缺 40 | 距離底線還有 40 元 |
-| 36% | 1,656 | 餘 6 | 若按整數比例談，這一檔剛跨過門檻，沒有多少緩衝 |
-| 40% | 1,840 | 餘 190 | 把多出的 184 元與客戶須提前負擔的金額放在一起比較 |
+| No deposit | 0 | 1,650 short | The balance must be available **before** the day 14 expense. Receiving it later the same day still leaves a gap. |
+| 35% | 1,610 | 40 short | You are still TWD 40 short of the minimum. |
+| 36% | 1,656 | 6 left | This is the first whole percentage that covers the gap, with little cash to spare. |
+| 40% | 1,840 | 190 left | Weigh the extra TWD 184 of breathing room against the larger upfront payment the client would make. |
 
-[試算規則](../web/lib/cash-check.ts)先收訂金、再付開工成本，尾款與其他支出同日則尾款先到。尾款晚於支出時，最低先收金額為成本加支出減可用現金，最低算到零。1,650 ÷ 4,600 約 35.87%，整數比例向上取到 36%。若支出增至 6,000，連全數先收都缺 50 元。若開工當下已短缺，提早到第 14 天收款也救不了第 0 天。只算一筆案子、一次成本、一次額外支出，不預測客戶是否履約。
+The calculator receives the deposit before paying direct costs. When the balance and extra expense fall on the same day, it assumes the balance arrives first. If the balance arrives after the expense, the minimum upfront payment equals direct costs plus the expense minus available cash, with a floor of zero. Dividing 1,650 by 4,600 gives about 35.87%, rounded up to a whole 36%. If the expense rises to 6,000, even collecting the entire fee upfront leaves a shortfall of 50. A balance paid earlier on day 14 cannot cover a day 0 shortfall. The calculator models one job, one direct cost, and one extra expense. It makes no prediction about whether a client will pay as agreed. [Calculation rules](../web/lib/cash-check.ts)
 
-**檢查計算與檢查理解分開。** 以兩種幣別、五種案款、三種起始現金、兩種成本、五種支出、三個付款日與五種訂金組合，共 4,500 組程式輸入，比對逐筆最低餘額和最後餘額。這只能檢查計算。課堂可先讓每人圈選是否接受 35%，再問換成 36% 後還須向客戶確認哪個日期。若多數能自行畫出相同時間線，應縮短試算教學，改練如何談開工款。
+**Check the arithmetic and students' understanding separately.** A software check compared the lowest cash balance across transactions and the closing balance for 4,500 combinations of inputs: two currencies, five fees, three opening cash amounts, two costs, five expenses, three payment days, and five deposit rates. That exercise verifies arithmetic only. In class, ask students to circle whether they would accept 35%, then ask which date they would still need to confirm with the client at 36%. If most students can draw the same timeline on their own, spend less time teaching the calculation and more time practicing how to ask for an upfront payment.
 
-## 這次要驗證的關鍵差異
+## What the Exercise Tests
 
-### 客戶付了錢，創作者哪天才能用？
+### When Can a Freelancer Actually Use the Money?
 
-[藝創工會 2025 年南應科大校園講座](https://artcreator.tw/?page_id=12174)記下一名學生的接案經驗，業主轉帳額度用完，有時得催款或等到下月。另據 [Clibo 手冊「何時會撥款給創作者」](https://clibo.tw/about/transaction)，使用第三方金流時，報表產出後還有撥款等待時間，遇假日順延。前者是個案，後者是特定服務規則。兩者指出不同原因，無法估計全臺學生的遲收比例。
+A 2025 Art Creator Union campus talk at Tainan University of Technology documented a student's experience with a client who hit a bank transfer limit. Sometimes the student had to follow up or wait until the next month. Clibo's guide describes a different delay. With third-party payment processing, creators still wait for a payout after the report is issued, and holidays can push it back. One source describes a single student's experience. The other describes one service's policy. Neither estimates how often students in Taiwan receive money late. [Art Creator Union campus talk](https://artcreator.tw/?page_id=12174) · [Clibo payout guide](https://clibo.tw/about/transaction)
 
-**把「早收比較好」放到全部路徑檢查。** 每案列舉四步二選一的 16 條路徑，以 [ledger](../web/lib/scenarios.ts) 結算，將 cash、due 傳入 [negotiatePayment](../web/lib/budget.ts)。第 14 天支出固定 3,000 元，月底儲蓄目標 1,000 元，不把尚未存入的目標視為支出。
+**Compare early and late payment across every path.** Run `ledger` for all 16 combinations of the four two-choice decisions in each case, then pass `cash` and `due` into `negotiatePayment`. Use a TWD 3,000 expense on day 14 and a TWD 1,000 month-end savings goal for every path. The savings goal is separate from expenses. [Scenario ledger](../web/lib/scenarios.ts) · [Negotiation calculation](../web/lib/budget.ts)
 
-| 第 14 天支出後 | 插畫 | 剪輯 | 攝影 | 合計 |
+| After the day 14 expense | Illustration | Video editing | Photography | Total |
 |---|---:|---:|---:|---:|
-| 等到第 21 天也足夠 | 12 | 7 | 7 | 26 |
-| 只有接受早收折讓才足夠 | 4 | 9 | 9 | 22 |
-| 兩種條件都不足 | 0 | 0 | 0 | 0 |
+| Enough cash even with payment on day 21 | 12 | 7 | 7 | 26 |
+| Enough cash only with the early-payment discount | 4 | 9 | 9 | 22 |
+| Short under either offer | 0 | 0 | 0 | 0 |
 
-這是三案全部 48 條路徑，包含沒有達成雙重目標的路徑，不能解讀為使用者偏好或遲收機率。改成插畫全 A、支出 6,000 元時，早收後仍缺 280 元。可請學生說明哪筆成本已付、為什麼不能再扣一次，再回頭改訂金。若想檢查只差一元的邊界，先把支出設成剛好等於下月初現金的 1,350 元，再加一元。Chromium 實測第 21 天全收時，第 14 天由零變成缺一元。
+These counts cover all 48 paths, including those that miss one or both practice targets. They measure neither user preferences nor the likelihood of late payment. Try all A choices in Illustration and raise the expense to TWD 6,000. Even early payment leaves a TWD 280 shortfall. Ask students to identify the cost they already paid, explain why it should only be counted once, and revisit the deposit. To test the one-dollar boundary, set the expense to TWD 1,350, the exact opening cash for the following month, then add one dollar. In Chromium, with full payment on day 21, the day 14 balance went from zero to a one-dollar shortfall.
 
-**可直接使用的換題檢核。** 課前給剪輯全 A，課後只改成 ABAA（第二步收訂金），都假設第 21 天付清，支出 3,000 元。先在空白紙寫下「哪一天、缺多少、為何」，再揭答。兩案第 14 天分別缺 3,850 與 1,250 元，因為待收尾款當天都還沒進帳。對照插畫案同樣收訂金後餘 190 元。每人用自己的空白紙正反面配對，拒答或中途離開另列。
+**A before-and-after exercise teachers can use.** Assign all A choices in Video editing before class. After class, assign ABAA so that the only change is the deposit at step two. In both versions, assume full payment on day 21 and a TWD 3,000 expense on day 14. Before seeing the answers, students write down the date, the amount missing, and why. The day 14 shortfalls are TWD 3,850 and TWD 1,250, respectively, because the balance has yet to arrive in either case. Compare those results with Illustration, where taking the same deposit rate leaves TWD 190. Students record the two answers on opposite sides of their own sheet of paper. Count students who decline or leave before finishing separately.
 
-## 評審如何閱讀提案
+## How Judges Read the Entry
 
-依 [Impact League 官方評分表](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf)、[參賽指南第 7–10 頁](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Competitor_Guide_ENG_2026.pdf#page=7)及[離線表格](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)，七項各評 1 至 5 分。第 III 部分的一題同時提供創意、差異及可行性的主要證據，合計 **50%**。名稱與挑戰對齊也會跨欄位檢查。
+The official rubric covers seven criteria, each scored from 1 to 5. A single question in Part III provides the main evidence for creativity, competitive advantage, and innovation and feasibility, together accounting for **50%**. Judges also check the title and challenge alignment across sections. [Official judging rubric](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf) · [Competitor Guide, pages 7–10](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Competitor_Guide_ENG_2026.pdf#page=7) · [Offline entry form](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
 
-| 評分項目 | 評審讀哪裡、看什麼 | 能展示的證據 | 還需補強 |
+| Criterion | Where judges look and what they assess | What the prototype can show | What still needs work |
 |---|---|---|---|
-| 創意構想 25% | III 前段，創意如何回應問題 | 學生先決定怎麼接案，下一個月直接承接這條路徑的現金與待收款。只改入帳日，看到月中缺口 | 讓讀者跟著做一次決定。說清楚為何月底相同仍可能缺錢 |
-| 同理與定義 20% | II，特定使用者、根因和後果 | 初次接案要先墊成本，追加工作又延長工時。把議定總額當成能花的現金，容易排錯支出日 | 海外零工調查未測臺灣學生是否常犯此錯，避免推論接案者普遍如此 |
-| 行銷與競爭優勢 15% | I 名稱、III 結尾，為何選它 | MoneyShield Youth 讓青年在接真案前試錯。同一個案子可重玩、比較付款方式，再延伸到自己的報價練習 | 已用「青年接案現金流」說明用途，仍需測學生只看頁首能否辨識，尤其是與防詐工具的區別 |
-| 創新與可行性 10% | III，運作細節是否可信 | 三案例各四次二選一，3 × 16 ＝ 48 條完整路徑。再分三種入帳假設，單一預算組合可檢查 144 組 | 所有費用與客戶反應皆為練習設定。無銀行串接，尚未處理多筆部分到帳或實際催款 |
-| 題意與 SDG 10% | I、III，學到的能力如何回應題目 | 能分辨已收、待收與可用現金，預留必要支出後估算可存多少。免登入、雙語，可由社團投影共用 | 網站仍需裝置和首次載入，無完整離線安裝。可預印附反摺答案的 A4 練習單供手算 |
-| 執行與永續 10% | IV，支持單位與持續方式 | 建議選學校或教育體系。職涯中心維護教材，學生社團帶練，定期核對公式與術語 | 尚無合作承諾、維護預算或採用量。勿把虛構案價當營運收入 |
-| 反思與影響 10% | V，具體學習和下一個問題 | 學生可親自演算早、晚入帳的差別，記錄自己曾誤判哪個餘額及如何改版 | 需以真實經歷作答。可探索一週後遇到另一案是否仍能辨認缺口，自動測試不算學習成效 |
+| Creative Idea (25%) | Start of III. How the idea addresses the problem. | Students decide how to handle a job, then carry that path's cash and outstanding payment into next month. Changing only the payment day reveals the midmonth gap. | Walk judges through one decision and show why the same month-end balance can still leave a shortfall. |
+| Empathize and Define (20%) | II. A specific user, the root causes, and the consequences. | First-time freelancers must cover costs upfront, and extra work takes more hours. Treating the agreed fee as spendable cash can lead to scheduling expenses too soon. | Overseas gig-work surveys do not measure how often Taiwanese students make that mistake. Avoid generalizing the behavior. |
+| Marketing and Competitive Advantage (15%) | Title in I and end of III. Why someone would choose the project. | Young people can make mistakes in a practice job before taking a real one. They can replay the same job, compare terms, and try building their own quote. | The English interface describes the purpose as “Cash Flow for Young Freelancers.” Test whether students can tell what it does from the heading alone and distinguish it from fraud prevention tools. |
+| Innovation and Feasibility (10%) | III. Whether the details are credible. | Three cases have four two-choice decisions each, for 3 × 16 = 48 complete paths. With three payment timings, one set of budget inputs yields 144 combinations. | Costs and client responses are fictional. There is no bank integration, support for several partial receipts, or actual payment follow-up. |
+| Challenge and SDG Alignment (10%) | I and III. How the skills address the challenge. | Students distinguish received, outstanding, and spendable cash, set aside money for essential expenses, and work out how much may be saved. The bilingual app requires no login and can be projected for a club. | The site needs a device and an initial load. There is no full offline installation. A preprinted A4 worksheet with a fold-away answer key supports hand calculation. |
+| Implementation and Sustainability (10%) | IV. Who can help and how the project can continue. | The proposed supporters are schools or education systems. A career center could maintain the materials, student clubs could lead exercises, and both could review formulas and terminology regularly. | There are no partnership commitments, maintenance budgets, or adoption counts. Fictional project fees represent no operating revenue. |
+| Reflection and Impact (10%) | V. What the student actually learned and wants to explore next. | Students can calculate early and late payments themselves, record a balance they misjudged, and describe how they changed the design. | Use real experiences in the entry. A follow-up a week later could test whether students recognize the shortfall in a new case. Automated tests measure software behavior only. |
 
-## 研究依據與限制
+## Evidence and Its Limits
 
-| 來源 | 可支持的判斷 | 不宜推論 |
+| Source | What it supports | Limits |
 |---|---|---|
-| [美國聯準會 2024 SHED，表 5、6](https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-employment-and-gig-work.htm) | 2024 年美國 18–29 歲受訪者中，26% 在調查前一個月有零工活動。另以有零工活動的各年齡成人為分母，49% 希望報酬更穩定 | 兩者分母不同。零工含出售物品、出租與短期工作，不能解讀為臺灣學生接案比例、遲付率或本產品需求 |
-| [英國小型企業專員辦公室 2025 研究](https://www.smallbusinesscommissioner.gov.uk/late-payments-research-2/) | 遲付會產生實際待收和追款時間成本，故納入延後、分期及工時設定 | 企業研究無法提供臺灣青年案價、工時或延遲天數。分期多一小時是練習假設 |
-| [CFPB 現金流預算工作表](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf) | 按時點從期初餘額加實收、減支出，再把結餘帶到下期。用此概念檢查第 14 天和月底 | 網站用三個日期、一筆待收及一筆支出方便理解，未複製原教材，沒有機構背書 |
-| [教育部青年發展署社區實作案例](https://changemaker.yda.gov.tw/Intern?u=134) | 臺灣確有把自由接案青年和學生納為參與對象的社區實作計畫，可作為接觸場域的參考 | 單一招募案例無法代表臺灣市場需求，該單位未承諾合作 |
+| [Federal Reserve 2024 SHED, tables 5 and 6](https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-employment-and-gig-work.htm) | In the 2024 U.S. survey, 26% of respondents ages 18–29 reported gig activities in the preceding month. Separately, among adults of all ages who did gig activities, 49% wanted more consistent pay. | The figures have different denominators. Gig activities include selling items, renting goods or property, and short-term work. Neither figure estimates freelancing or late payment among Taiwanese students, or demand for this product. |
+| [UK Office of the Small Business Commissioner, 2025 study](https://www.smallbusinesscommissioner.gov.uk/late-payments-research-2/) | Late payments tie up receivables and cost time to chase. That supports including delays, split payments, and additional work hours in the exercises. | Business research supplies no local rates, working hours, or payment delays for young Taiwanese freelancers. The one hour for arranging a split payment is a practice assumption. |
+| [CFPB cash flow budget worksheet](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf) | Start with the opening balance, add money received and subtract expenses as they happen, then carry the ending balance forward. The prototype uses this concept to check cash on day 14 and at month-end. | The site simplifies the experience to three dates, one outstanding payment, and one expense. It does not reproduce the original material or claim the agency's endorsement. |
+| [Taiwan Youth Development Administration community project](https://changemaker.yda.gov.tw/Intern?u=134) | A community project in Taiwan recruited young freelancers and students, suggesting one possible setting for outreach. | One recruitment example cannot establish market demand in Taiwan, and the agency has made no partnership commitment. |
 
-## 差異化與參考作品
+## Related Tools and Examples
 
-- [Wise 自由工作者請款範本](https://wise.com/us/invoice-templates/freelancer)可製作請款單。這裡讓學生在談妥費用前試算追加工作與付款日的後果，最後可將自訂報價匯出。實際請款、收款與開立發票仍須另行處理。
-- [CFPB 教材套件](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/)有現金流規劃表。手算能用自己的完整帳目，本案的優勢在於同一個虛構案可反覆改變單一條件，當場對照數字。
-- 試算表可以自訂很多案子，較適合管理真實業務。初學者可先在本站了解欄位意義，不必從零撰寫公式或輸入客戶資料。
-- [上一季官方得獎公告](https://innovation.nfte.com/nfte-announces-2025-2026-world-series-of-innovation-impact-league-winners/)列出 EverBank Financial Success 第一名 SheCounts。可從[影片索引](https://innovation.nfte.com/results/)觀察敘事節奏。當季題目已聚焦非固定收入，不沿用上一季簡報方向或從名次反推配分。
+- The Wise template helps freelancers create an invoice. MoneyShield Youth lets students try out the consequences of extra work and different payment dates before agreeing on a fee, then export a custom quote. Invoicing, collection, and issuing tax invoices still happen separately. [Wise freelancer invoice template](https://wise.com/us/invoice-templates/freelancer)
+- The CFPB toolkit includes a cash flow worksheet. Working by hand allows people to use their full set of financial records. The prototype makes it easy to change one condition in a fictional job and compare the totals immediately. [CFPB toolkit](https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/)
+- Spreadsheets are well suited to managing real work across many custom jobs. Beginners can use the prototype to understand the fields before writing formulas or entering any client information.
+- SheCounts placed first in last season's EverBank Financial Success challenge. The video index offers examples of how previous winners paced a pitch. The current challenge centers on irregular income. This submission follows the current rules and rubric rather than inferring weights from past rankings. [Official 2025–2026 winners announcement](https://innovation.nfte.com/nfte-announces-2025-2026-world-series-of-innovation-impact-league-winners/) · [WSI results and video index](https://innovation.nfte.com/results/)
 
-## 一個可重現的展示案例
+## Reproducible Demo
 
-以下為新臺幣練習設定，可用[情境程式](../web/lib/scenarios.ts)及[下月預算公式](../web/lib/budget.ts)重算，與市場價格無關。
+All amounts below are fictional New Taiwan dollars. You can reproduce them from the code. [Scenario definitions](../web/lib/scenarios.ts) · [Next-month budget formulas](../web/lib/budget.ts)
 
-1. 用乾淨的瀏覽器選插畫，連續選 A。報價 4,600、沒有訂金、原價加做、同意延後。已付成本 900 + 250 ＝ 1,150。月初現金由 2,500 降至本月底 1,350，待收 4,600。議定淨額 3,450 除以 16 小時得到每小時約 215.63 元，仍包含未到帳部分。
-2. 進入下月預算。把第 14 天必要支出設為 3,000、月底儲蓄目標設為 1,000。先預測哪一天會缺錢，再切換到帳情境。假設沒有其他收支，負數表示需補足的金額，沒有假設自動借款。
+1. In a fresh browser session, open **Practice**, select **Illustration**, and choose A four times: **Offer a starter price**, **Invoice the full amount at delivery**, **Include it at the original price**, and **Agree to wait until next month**. The agreed fee is 4,600, and costs paid are 900 + 250 = 1,150. Cash drops from 2,500 at the start to 1,350 at month-end, with 4,600 still unpaid. The agreed net amount of 3,450 divided by 16 hours gives about 215.63 per hour, including money still owed.
+2. Select **Try next month’s budget** and set **Day 14 essential expense** to 3,000 and **Month-end savings goal** to 1,000. Predict when cash will run short, then switch between the balance arrival options. Assume no other cash movements. A negative balance is a shortfall, and the exercise adds no automatic borrowing.
 
-| 尾款何時收到 | 第 14 天支出後 | 下月底餘額 | 仍待收 | 目標內可存／尚差 |
+| When the balance arrives | After the day 14 expense | Next month's closing balance | Still outstanding | Can save toward goal / Still needed |
 |---|---:|---:|---:|---:|
-| 第 7 天 | 2,950 | 2,950 | 0 | 1,000／0 |
-| 第 21 天 | 缺 1,650 | 2,950 | 0 | 1,000／0 |
-| 整月未到 | 缺 1,650 | 缺 1,650 | 4,600 | 0／1,000 |
+| Day 7 | 2,950 | 2,950 | 0 | 1,000 / 0 |
+| Day 21 | 1,650 short | 2,950 | 0 | 1,000 / 0 |
+| No payment that month | 1,650 short | 1,650 short | 4,600 | 0 / 1,000 |
 
-3. 回答理解題。從第 7 天改為第 21 天會改變支出當天的餘額。月底數字相同，無法補回第 14 天的付款時機。切換整月未到時，待收仍保留。可存金額以本月結餘及目標較小者為限，最低為零。
-4. 按「挑戰客戶議價」，把第 7 天的條件改為只收 95% 尾款。4,600 × 95% ＝ 4,370 元，少收 230 元，第 14 天與月底都餘 2,720 元。若選第 21 天全收，月底多 230 元，卻要先面對 1,650 元的缺口。可先印出練習單，折起答案，寫下哪個條件更適合這一單及理由。95% 是教學假設。
-5. 重玩原案，只把第二步換成 B，先收 40% 訂金 1,840。此時本月底現金 3,190，待收 2,760。若下月第 21 天收款，第 14 天支出後仍有 190 元。此處的 40% 為情境選項，沒有通用建議比例。比較兩條路時先核對是否都走完四步。
-6. 改到報價工具，使用虛構案名、零成本、零修改。輸入 0.29 小時和時薪 750 TWD 得 218 元。改為 USD 並輸入 125.50 得 36.40 美元。幣別切換不換匯。試用送出前檢核、TXT 下載與列印。勿輸入真實客戶內容，匯出檔不具合約效力。
+3. Answer the comprehension question. Moving the payment from day 7 to day 21 changes the balance on the day of the expense. The identical month-end balance comes too late to pay the bill on day 14. With no payment that month, the amount is still outstanding. The amount available to save is the lower of the month-end surplus and the goal, with a floor of zero.
+4. Choose **Try the client negotiation** and select the offer to receive 95% of the balance on day 7. The payment is 4,600 × 95% = 4,370, a reduction of 230. The balance is 2,720 both after the day 14 expense and at month-end. Full payment on day 21 leaves 230 more at month-end and creates a midmonth gap of 1,650. Use **Print cash flow worksheet**, fold away the answers, and write down which terms you would choose and why. The 95% offer is a teaching assumption.
+5. Choose **Replay this case** and change only the second decision to **Collect a 40% deposit**. The upfront payment is 1,840. Cash at the end of the original month is 3,190, with 2,760 outstanding. If that balance arrives on day 21 of the following month, 190 remains after the day 14 expense. The 40% deposit is a choice in the exercise rather than a general recommendation. When using **Compare paths**, check that both paths show four completed decisions.
+6. Go to **Quote Builder**. Enter a fictional **Project name (optional)** and set **Direct costs** and **Included revision rounds** to zero. Enter 0.29 under **Production hours** and 750 under **Target hourly rate** in TWD to get TWD 218. Switch **Currency** to USD and set the rate to 125.50 to get USD 36.40. The currency switch does not convert amounts. Try the **Before you send** checklist, **Download TXT**, and **Print / PDF**. Use fictional client details. Exports have no contractual effect.
 
-### 全部選 B 會怎樣？
+### What Happens If You Choose B Every Time?
 
-每案有四次二選一。用 [ledger 與 targetGaps](../web/lib/scenarios.ts) 逐一代入每案 16 條完整路徑，可重算下表。金額為自編的新臺幣整元。目標只增加決策條件，沒有假設客戶一定拒絕超額報價。
+Each case has four two-choice decisions. Run all 16 complete paths for each case through `ledger` and `targetGaps` to reproduce the results. Amounts are fictional whole TWD. The targets add constraints for the exercise without assuming the client rejects every quote over budget. [Scenario ledger and target formulas](../web/lib/scenarios.ts)
 
-| 情境 | 客戶預算上限 | 本月底現金下限 | 同時達標路徑 | 全選 B 超出預算 |
+| Case | Client budget cap | Minimum cash at this month's end | Paths meeting both targets | Amount over budget with all Bs |
 |---|---:|---:|---:|---:|
-| 插畫 | 6,500 | 4,000 | 5／16 | 1,350 |
-| 剪輯 | 9,000 | 3,500 | 3／16 | 2,600 |
-| 攝影 | 11,500 | 3,800 | 4／16 | 2,300 |
+| Illustration | 6,500 | 4,000 | 5 / 16 | 1,350 |
+| Video editing | 9,000 | 3,500 | 3 / 16 | 2,600 |
+| Photography | 11,500 | 3,800 | 4 / 16 | 2,300 |
 
-例如插畫 AABB 議定 6,250 元，月底現金 4,475 元。ABAB 議定 4,600 元，月底現金卻有 4,570 元。兩者都達標，適合繼續比較工時和待收。這些路徑數不能推算真人選擇機率。
+In Illustration, AABB produces an agreed fee of 6,250 and month-end cash of 4,475. ABAB produces an agreed fee of 4,600 and month-end cash of 4,570. Both meet both targets, so compare hours worked and the amounts still outstanding. The path counts tell us nothing about how often people would choose them.
 
-Chromium 檢查以第 14 天支出 3,000 元、第 21 天收尾款為條件。兩案都改收 40% 訂金，插畫由缺 1,650 元變為餘 190 元，剪輯由缺 3,850 元變為仍缺 1,250 元。結果受各案的期初現金、案價和成本影響。實際學習成效仍待試辦。
+The Chromium check used an expense of TWD 3,000 on day 14 and full payment on day 21. After adding a 40% deposit, the Illustration result went from a TWD 1,650 shortfall to TWD 190 left. The Video editing shortfall went from TWD 3,850 to TWD 1,250. Opening cash, price, and costs differ between cases. Learning outcomes still need a pilot.
 
-## 小規模教學與成效查核
+## Small Classroom Pilot and Evaluation
 
-建議先由一名職涯課帶領者使用現有投影機和一台電腦，讓學生各自先寫預測，再揭曉兩種收款時點。假設 24 人兩人一組，每組一張 A4 現金流練習單，共 12 張。每面 NT$1 則共 NT$12，每人 NT$0.5。每面 NT$2 則共 NT$24。前後題用自備紙，另計授課、翻譯、設備、網站維護與更新案例的時間。這是備料估算，沒有實際採購或銷售。每學期交接時重跑帳務測試，確認可讀性及範例假設。
+A career class instructor could use an existing projector and one computer so students can write their own predictions before the two payment schedules are revealed. For 24 students working in pairs, print 12 A4 cash flow worksheets, one per pair. At NT$1 per printed side, the total is NT$12, or NT$0.50 per student. At NT$2 per side, the total is NT$24. Students use their own paper for the before-and-after exercise. Instruction, translation, equipment, site maintenance, and case updates take additional time or resources. These are planning estimates. There have been no purchases or sales. At the handover each semester, rerun calculation tests and check the readability and assumptions of the examples.
 
-- 以剪輯案同一人在課前和課後的答案配對。三項均正確才計入。若至少 18 人完成兩次、後測全對占配對者八成以上且全對人數增加，才換班複測。這是自訂的下一步門檻。第二題多了訂金，難度未必相同，不能把答對率差額解讀成因果效果。可於下一班對調兩題順序再測。
-- 若日後能追蹤，隔一週再換情境，檢查是否能口頭解釋「報價高不代表今天付得出來」。若學生仍把待收算入現金，優先改善時間軸及文案。
-- 目前僅有軟體運算和操作驗收。即時答對、重玩次數或預算表的金額都不能證明長期能力提升或收入增加。
+- Pair each student's answers to the before-and-after Video editing questions. Count an answer only if the date, shortfall, and reason are all correct. Repeat with a different class only if at least 18 students finish both exercises, at least 80% of those students answer all three parts correctly afterward, and more students answer all three correctly after the lesson than before. This threshold is a project decision about whether to continue. The second exercise adds a deposit and may differ in difficulty, so a higher correct-answer rate does not establish a causal effect. In the next class, try switching the order of the two problems.
+- If follow-up is possible, assign a different case one week later and ask students to explain aloud why a higher quote does not guarantee enough cash today. If they still count outstanding payments as current cash, improve the timeline and copy first.
+- Evidence to date covers the calculations and operation of the software. Correct answers in the moment, the number of replays, and amounts in the budget do not establish long-term skill gains or higher earnings.
 
-## 2026–2027 賽季送件規則（歷史查考）
+## 2026–2027 Submission Rules (Historical Record)
 
-當季初賽採線上書面作答。表格分為五部分、共八題，另有隊伍資料欄。[線上參賽平台](https://wsi.awardsplatform.com/) · [官方離線表格](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
+The first round used an online written entry. The form had five parts, eight questions, and separate fields for team information. [Online entry platform](https://wsi.awardsplatform.com/) · [Official offline entry form](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
 
-| 部分 | 作答內容 |
+| Part | Entry fields |
 |---|---|
-| I | 1. 作品名稱。2. 選擇的挑戰。 |
-| II | 3. 誰遇到什麼問題。4. 問題的根因及影響。 |
-| III | 5. 解法如何運作、回應挑戰，以及和既有做法的差異。 |
-| IV | 6. 適合的支持單位類型。7. 如何取得支持及維持運作。 |
-| V | 8. 實際學到什麼，以及下一個想探究的問題。 |
+| I | 1. Project title. 2. Selected challenge. |
+| II | 3. Who has the problem and what is it? 4. What causes it, and what is its impact? |
+| III | 5. How does the solution work, address the challenge, and differ from existing approaches? |
+| IV | 6. What type of organization could support the project? 7. How would the team secure support and sustain the project? |
+| V | 8. What did the student actually learn, and what question would they explore next? |
 
-依當季規則，初賽圖片選填且不計分，各題前十名另交一分鐘提案影片，下一輪評審同看原提案與影片。圖片構想是並列第 7 天與第 21 天入帳，標出相同的月底餘額及不同的月中餘額，並註明金額為練習設定。
+Under the season rules, first-round images were optional and unscored. The top ten entries per challenge would submit a one-minute pitch video. Next-round judges would review both the original proposal and the video. One proposed image would place day 7 and day 21 payments side by side and label the identical month-end balances, different midmonth balances, and fictional amounts.
 
-### 當季參賽條件與揭露規定
+### Eligibility and Disclosures for the Season
 
-- Impact League 規定年齡 13–24 歲、每隊 1–4 人、每隊每題一件。未滿 18 歲由家長或法定監護人代為閱讀並同意。送件時作品須為原創且未曾投過 WSI，也要確認素材使用權與出鏡同意。[參賽協議](https://innovation.nfte.com/participation-agreement/)
-- 支援的作答語言包含英文、西班牙文、簡體中文、阿拉伯文和印地文。初審以書面作答。評審看得到隊名與選交圖片，截圖使用無個資的練習資料。[社群執行指南第 6–9 頁](https://innovation.nfte.com/wp-content/uploads/2026/09/WSI_Community_Implementation_Guide_ENG_2026.pdf#page=6)
-- 參賽指南第 3 頁提到同帳號可管理多件，第 11 頁 FAQ 提到每件需不同電郵。兩處說明有差異。這份紀錄未核實平台的實際作法，也未核實登入後的字數、附件大小、圖檔及決賽影片規格。
-- NFTE 要求據實揭露所用工具、用途及使用範圍，送件內容須符合學生原創性要求。[NFTE AI 使用指南第 11 頁](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf#page=11)
+- Impact League required entrants to be 13–24 years old, with one to four people per team and one entry per team per challenge. A parent or legal guardian had to read and agree on behalf of anyone under 18. Entries had to be original and never previously submitted to WSI. Teams also needed to confirm permission to use materials and consent from anyone appearing on camera. [Participation agreement](https://innovation.nfte.com/participation-agreement/)
+- Supported submission languages included English, Spanish, Simplified Chinese, Arabic, and Hindi. The first round was judged on written responses. Judges could see the team name and any optional image. Screenshots used practice data without personal information. [Community Implementation Guide, pages 6–9](https://innovation.nfte.com/wp-content/uploads/2026/09/WSI_Community_Implementation_Guide_ENG_2026.pdf#page=6)
+- Page 3 of the Competitor Guide says one account can manage multiple entries. The FAQ on page 11 says each entry needs a different email address. The guide leaves the actual platform behavior unclear. This record does not verify that behavior or the signed-in word limits, attachment sizes, image requirements, or finalist video specifications.
+- NFTE requires accurate disclosure of the tools used, their purpose, and the extent of their use. Entries must meet NFTE's student originality requirements. [NFTE AI Usage Guide, page 11](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf#page=11)
 
-## 如果下一屆只拿到這份教材
+## How the Next Class Could Maintain the Materials
 
-建議由職涯中心保管樣例與列印母版，設計社團每學期花 20 分鐘提出一個不含真實客戶的改單案例，資訊社花 30 分鐘重建網站、核對計算，教師花 10 分鐘抽查 35% 和 36% 的邊界及匯出隱私。只在三項都通過時更新；暫無接手人就用已核對的時間軸和紙筆，停止發放新版。
+We propose that the career center keep the examples and print masters. Each semester, the design club would spend 20 minutes proposing a case with a scope change and no real client details. The computing club would spend 30 minutes rebuilding the site and checking the calculations. A teacher would spend 10 minutes spot-checking the 35% and 36% deposit boundary and the privacy of quote exports. Update the materials only after all three checks are complete. If no one can take over, use the checked timelines and pencil-and-paper worksheets and pause distribution of new versions.
 
-若職涯課一學期開兩班、各 24 人，預印 24 面，NT$1–2／面即 NT$24–48，建議由課程影印額度支應。加上兩班各 30 分鐘備課及一小時交接，共兩小時課外人力，不含授課。沒有影印額度時，教師將三個日期寫上黑板，學生自行畫線。仍須確認場地、師資和校內靜態空間，沒有贊助或使用承諾。
+If a career class runs two sections of 24 students each in one semester, print 24 sides at NT$1–2 each, or NT$24–48 in total. The suggested funding source is the course's photocopy allowance. Thirty minutes of preparation per section plus a one-hour handover adds up to two hours outside class, excluding instruction. If there is no copying budget, the teacher can put the three dates on the board and students can draw their own timelines. The venue, instructor availability, and school-provided static hosting still need confirmation. There is no sponsorship or commitment to use the materials.
 
-## 學生自測思考題
+## Student Self-Check
 
-先選一種願意接受的付款方式。把必要支出從 1,350 元改為 1,351 元，再試 6,000 元。根據結果寫一條判斷原則，換成剪輯案找反例。若原則失效，你會改談哪個條件，還缺哪項資料？
+Choose a set of payment terms you would accept. Change the essential expense from TWD 1,350 to TWD 1,351, then try TWD 6,000. Write down a rule you would use based on the results. Switch to Video editing and look for a counterexample. If your rule fails, which term would you renegotiate, and what information would you still need?
 
-可記下原先的判斷、實際觀察、因此保留或調整的做法及下一個驗證問題。當季書面提案的第 V 部分著重學生自己的實際經驗。
+Record what you expected, what you observed, which choice you kept or changed as a result, and the next question you want to test. Part V of this season's written entry asks for students' own experiences.

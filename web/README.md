@@ -1,17 +1,17 @@
 # MoneyShield Youth Web
 
-Next.js 16.5.1、React 19.3.1、TypeScript 的靜態前端；入口 `app/page.tsx`，互動工作區為 `app/workspace.tsx`。沒有後端或外部 API。
+This static frontend uses Next.js 16.5.1, React 19.3.1, and TypeScript. The entry point is `app/page.tsx`, and the interactive workspace is `app/workspace.tsx`. The app uses no backend or external APIs.
 
-## 指令
+## Commands
 
-前置需求：Node.js 24、pnpm 11（packageManager：11.16.0）。在此目錄執行：
+Install Node.js 24 and pnpm 11. The manifest pins pnpm to 11.16.0. Run these commands from `web/`.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-開啟 [青年接案現金流](http://localhost:4312/)。要檢查程式與製作靜態版本，執行以下指令。
+Open [Cash Flow for Young Freelancers](http://localhost:4312/). To check the code and build the static site, run the following commands.
 
 ```sh
 pnpm lint
@@ -20,54 +20,54 @@ pnpm test
 pnpm build
 ```
 
-2026-12-13 使用 Node.js 24.16.0 與 pnpm 11.16.0，四項檢查均通過，包含 36 項單元測試。網站輸出至 `web/out/`，無需帳號、API 金鑰或資料庫。
+On December 13, 2026, all four checks passed on Node.js 24.16.0 and pnpm 11.16.0, including 36 unit tests. The static site builds to `web/out/`. It requires no accounts, API keys, or database. New workspaces open in English. Returning users keep their saved language, and the language button switches the interface to Traditional Chinese.
 
-## 功能與計算
+## Features and Calculations
 
-- `lib/scenarios.ts`：三個 TWD 接案情境，四步決策。訂金為原報價 40%，追加費須選擇確認加價，分期於月底先收待收額的一半並增加一小時工時；訂金與分期金額取整數四捨五入。
-- 現金＝起始現金＋實收－已付成本；議定總額＝實收＋待收。實際時薪＝（議定總額－成本）÷工時，包含尚未收到的款項，不能視為已到手收入；零工時顯示「—」。
-- 四步選擇前顯示兩項虛構練習目標，完成後核對議定總額是否在客戶預算內，以及本月底現金是否達標。插畫、剪輯、攝影的預算上限／現金下限分別為 6,500／4,000、9,000／3,500、11,500／3,800 TWD。以各案 16 條完整路徑計算，分別有 5、3、4 條可同時達標，全選 B 都超出客戶預算。
-- 完成四步後可直接在結果下方試做下月預算。`lib/budget.ts` 帶入該路徑月底的現金（含缺口）與待收餘額。預設尾款第 21 天到帳、第 14 天必要支出 3,000 TWD、月底儲蓄目標 1,000 TWD；兩個金額欄位均接受 0 至 100,000 的整元，輸入無效時隱藏帳目、儲蓄結果與對照。
-- 下月帳目只納入一次必要支出與一次可能的尾款。第 14 天帳面餘額＝月初現金＋第 14 天前實收－必要支出；月底餘額＝月初現金＋當月實收－必要支出。負值顯示為需補足的資金缺口。月底有盈餘時，最多可存到目標金額；若餘額為零或出現缺口，可存金額為 0。尚差金額為目標減可存金額。三種到帳時間並排比較，理解題可重答。
-- 四步結果或下月預算可開啟「客戶議價」。兩個條件是第 7 天收待收尾款的 95%（四捨五入至整元，差額免付）或第 21 天收全額。先選一個條件，再用共用的第 14 天支出與月底儲蓄目標，對照兩種條件的現金與少收金額。這項試算是獨立虛構回合，不調整原案帳本。
-- 下月預算可「列印現金流練習單」。練習單帶入情境和當前金額，包含三種原本的到帳時間與第 7 天折讓的手算欄，以及折線下的核對答案。答案沿用 `lib/budget.ts` 的預算與議價公式。可用瀏覽器印成黑白 A4 或另存 PDF。金額無效時停用按鈕，並移除練習單以防列印先前的答案。
-- `lib/storage.ts`：情境分別保留路徑、歷程與比較基準。回上一步或重玩時保存原路徑，相同路徑不重複；比較呈現各自最新步驟的累計結果，不一定都是完整四步。
-- `lib/quote.ts`：報價＝（製作工時＋修改輪次×每輪工時）×時薪＋直接成本。工時費與成本分別四捨五入至 TWD 整元／USD 美分，再以總額計算訂金；尾款為總額減訂金。使用整數比例計算避免二進位小數造成進位偏差；0.29 小時×750 TWD＝218，0.29×125.50 USD＝36.40。
-- 輸入最多兩位小數；修改輪次與尾款天數為整數。成本、修改輪次與每輪工時允許 0；製作工時和時薪至少 0.01。其餘上下限見 `fieldLimits`，無效輸入不產生報價、停用匯出。
-- TXT 下載包含報價與檢核狀態；列印／PDF 呼叫瀏覽器列印並套用列印樣式，沒有獨立 PDF 產生器。
+- `lib/scenarios.ts` defines three freelance cases in TWD, with four decisions in each. The deposit is 40% of the original quote. An extra fee applies only if you choose to agree on a price for the additional work. A split payment brings in half of the outstanding amount by month-end and adds one hour of work. The deposit and split payment round to whole dollars.
+- Cash = starting cash + cash received − costs paid. Agreed fee = cash received + amount still owed. Effective hourly earnings = (agreed fee − costs) ÷ hours worked. This rate includes unpaid amounts. With zero hours, the display shows “—”.
+- Each case shows two fictional targets before you start. After all four decisions, check whether the agreed fee fits the client's budget and month-end cash meets its target. The budget cap and minimum cash in TWD are 6,500 and 4,000 for Illustration, 9,000 and 3,500 for Video editing, and 11,500 and 3,800 for Photography. Of the 16 complete paths per case, 5, 3, and 4, respectively, meet both targets. Choosing B at every step exceeds the client's budget in each case.
+- After all four decisions, choose **Try next month’s budget** to jump to the exercise below the results. `lib/budget.ts` uses the selected path's month-end cash, including any shortfall, and the outstanding payment. By default, the balance arrives on day 21, the **Day 14 essential expense** is TWD 3,000, and the **Month-end savings goal** is TWD 1,000. Both amount fields accept whole numbers from 0 to 100,000. Invalid inputs hide the ledger, savings results, and comparison.
+- Next month's budget has one essential expense and one possible final payment. The day 14 balance equals opening cash plus payments collected by the time of the expense, minus that expense. The month-end balance uses all payments collected by month-end and subtracts the expense once. A negative balance shows a cash shortfall. You can save any month-end surplus up to the goal. A zero balance or shortfall leaves nothing to save. The savings gap is the goal minus the amount available to save. The exercise compares all three arrival timings side by side and lets you retry the comprehension question.
+- Open **Try the client negotiation** from the four-step results or **Try a discount for earlier payment** from the budget exercise. The offers are 95% of the outstanding payment on day 7, rounded to whole dollars with the rest waived, or full payment on day 21. Choose one offer to compare cash balances and the amount waived under both offers. Both calculations use the day 14 expense and month-end savings goal. The original case ledger stays intact.
+- Choose **Print cash flow worksheet** from the budget exercise. It includes the current case and amounts, space to work through the original three arrival timings and the day 7 discount by hand, and an answer key below a fold line. The answer key uses the budget and negotiation formulas in `lib/budget.ts`. Use the browser to print a black-and-white A4 sheet or save a PDF. Invalid amounts disable the button and remove the worksheet so an earlier answer cannot print.
+- `lib/storage.ts` tracks paths, history, and comparison baselines separately for each case. Going back a step or replaying saves the previous path. Identical paths are deduplicated. Comparisons show the totals through each path's latest step, including paths with fewer than four decisions.
+- In `lib/quote.ts`, the quote equals (production hours + revision rounds × hours per revision) × hourly rate + direct costs. The code rounds labor and direct costs separately to whole TWD or USD cents, then uses their total to compute the deposit. The balance is the total minus the deposit. Integer ratios avoid binary floating-point rounding errors. For example, 0.29 hours × 750 TWD rounds to 218 TWD, and 0.29 hours × 125.50 USD rounds to 36.40 USD.
+- Inputs accept up to two decimal places. Revision rounds and days until the balance is due must be integers. Direct costs, revision rounds, and hours per revision may be zero. Production hours and the hourly rate must be at least 0.01. See `fieldLimits` for the other bounds. Invalid fields prevent the quote from generating and disable exports.
+- **Download TXT** includes the quote and checklist status. **Print / PDF** opens the browser print dialog and applies print styles. The app has no separate PDF generator.
 
-## 接案前現金流檢查
+## Pre-project Cash Flow Check
 
-從「報價工具」展開結果下方的「接案前現金流檢查」。輸入案件議定總額、開工前可用現金、額外支出及支出日、預計尾款到帳日、試算訂金。總額和試算訂金留空會沿用報價金額與訂金比率。直接成本取報價中的計算結果，開工前可用現金和額外支出預設為 0。每案只計一筆訂金、一次直接成本、一次額外支出和一次尾款。天數從開工日（第 0 天）起算，和公開報價「交付後幾天」各自獨立。
+In **Quote Builder**, expand **Pre-project Cash Flow Check** below the quote results. Enter **Agreed project fee**, **Cash available before work**, **Extra expense**, **Extra expense day**, **Balance arrival day**, and **Deposit to test (%)**. If you leave the fee or deposit percentage blank, the check uses the corresponding quote value. It takes direct costs from the quote and starts with zero available cash and zero extra expense. Each check uses one deposit, one direct cost, one extra expense, and one final payment. The timeline starts when work begins on day 0, while the client-facing **Balance due after delivery (days)** field counts from delivery.
 
-- 開工日先收訂金，再付直接成本，第 0 天的尾款也排在直接成本之後。尾款與額外支出同日時，假設先收到尾款。時間線逐筆運算並標示最大缺口。所需最低訂金是尾款到帳前必須支付的開工成本與額外支出，扣除手頭現金後的非負差額。用最低訂金除以案件總額，整數百分比向上取整。總額為 0 時不計百分比。
-- 用選定訂金先核對開工成本，再檢查全收後是否足夠。若剩餘現金可支付額外支出，這筆支出無需靠尾款支應，顯示「無現金流期限」。否則尾款至遲須在額外支出前到帳，包括同日先到帳。現金加全案收入仍不足時，顯示缺口並提示調整總價、範圍或支出。
-- TWD 整元、USD 到美分，三個金額輸入 0 至 301,000,000，日期 0 至 365 天，訂金 0% 至 100%（最多兩位小數）。試算訂金金額四捨五入至幣別最小單位，餘額由整數單位運算。空白的可用現金、支出、日期或其他無效輸入會暫停試算，欄位旁會顯示提示。
-- 示範：報價填直接成本 1,150 TWD、訂金 40%。於檢查填議定總額 4,600、可用現金 2,500、第 14 天額外支出 3,000、第 21 天收尾款。晚收需先拿 1,650（整數比例 36%），40% 時第 14 天餘 190。把試算訂金改為 0%，第 21 天仍收到全價，但第 14 天短缺 1,650。再改第 14 天且支出前收到，當天支出後餘 2,950。若改談 4,200，仍第 21 天收尾款、收 40% 訂金時，第 14 天餘 30。
-- 試算資料存在報價元件的記憶體中，同一幣別下收合或切換語言會保留。切換幣別、離開報價、重設工作區或重載會清除。試算不寫入 localStorage，不進公開報價、TXT 或列印／PDF。輸入欄只需金額、比率和天數。
+- On day 0, the deposit arrives before you pay direct costs. A final payment on day 0 comes after direct costs. If the balance and extra expense fall on the same day, the timeline assumes the balance arrives first. It calculates the remaining cash after each transaction and identifies the largest deficit. The minimum deposit equals the costs and expenses payable before the balance arrives, minus available cash, with a floor of zero. Where the deposit is feasible, divide the minimum by the agreed fee and round the percentage up to a whole number. The percentage is unavailable if the fee is zero or the required deposit exceeds the fee.
+- First, the check uses your chosen deposit to see whether you can cover direct costs at the start. Then it checks whether you can cover everything with full payment. If you already have enough for the extra expense after paying direct costs, the result reads **No cash flow deadline**. If you need the balance to cover that expense, the payment must arrive before it, including earlier that same day. If your available cash plus the full fee falls short, the check shows the shortfall and prompts you to revisit the fee, scope, or costs.
+- The three amount fields accept values from 0 to 301,000,000, in whole TWD or USD to the cent. Days range from 0 to 365 and the deposit ranges from 0% to 100% with up to two decimal places. The check rounds the deposit to the smallest currency unit and calculates balances in integer units. A blank cash, expense, or day field, or any other invalid input, pauses the calculation and shows a message beside the field.
+- For a demo, set **Direct costs** to TWD 1,150 and **Upfront deposit (%)** to 40 in the quote. In the check, enter an agreed fee of 4,600, available cash of 2,500, an extra expense of 3,000 on day 14, and payment of the balance on day 21. Late payment requires collecting at least 1,650 upfront, or 36% as a whole percentage. At 40%, 190 remains after the day 14 expense. Set the deposit to 0% and you still receive the full fee on day 21, but you fall 1,650 short on day 14. Change the balance arrival to day 14 and it arrives before the expense, leaving 2,950 after you pay it. With a revised fee of 4,200, a day 21 balance, and a 40% deposit, day 14 ends with 30.
+- The check stores its inputs in Quote Builder memory. Collapsing it or changing languages preserves the inputs when the currency stays the same. Changing currency, leaving Quote Builder, resetting the workspace, or reloading clears them. Check inputs stay out of `localStorage`, the client-facing quote, TXT, and print or PDF output. The check requires only amounts, percentages, and days.
 
-## 切換互動
+## Focus, Scrolling, and Transitions
 
-情境選單保留目前捲動與按鈕焦點；「開始抉擇」及「比較路徑」明確導向對應標題。答題、回退、重玩及切換工作區先以 `preventScroll` 移動閱讀焦點，題目與首個操作可見時保留位置，離開可視範圍才定位。頁籤、情境與題目更換使用 160ms 淡入及 3px 位移，沿用 DOM，不隨報價輸入或金額更新重播；減少動態與列印停用動畫。
+Selecting a case preserves the scroll position and button focus. **Make your first choice** and **Compare paths** move focus to the relevant headings. Answering a question, going back, replaying, or switching workspace views first moves reading focus with `preventScroll`. The scroll position stays put if the question and first control are in view. Otherwise, the app scrolls them into view. View, case, and question changes use a 160 ms fade-in with a 3 px shift. The DOM stays in place, and edits to quotes or amounts do not replay the transition. Reduced-motion and print styles disable transitions.
 
-「試做下月預算」將閱讀焦點移到練習標題，下一次按 Tab 即可選擇到帳時間。調整金額不移動焦點，預算結果會即時更新；重答理解題時，焦點回到第一個選項。
+**Try next month’s budget** moves focus to the exercise heading. The next Tab reaches the payment timing options. Amount changes update results as you type without stealing focus. Retrying the comprehension question returns focus to the first answer.
 
-開啟議價時，閱讀焦點移到議價標題。可前往共用金額欄調整設定，或直接換選另一個付款條件。重試議價會清除選擇並將焦點帶回第一個付款選項。
+Opening the negotiation moves focus to its heading. You can proceed to the shared amount fields or choose a different payment offer. **Try the negotiation again** clears the choice and returns focus to the first offer.
 
-2026-12-12 本機靜態版本以獨立 Chromium 瀏覽器驗證：390×720 情境切換維持 scrollY=200；390×680 從 scrollY=900 答題後定位至 846，連續鍵盤答題及重玩維持該位置，標題距頂約 21px；1440×1000 可見題目答題維持 scrollY=150。已檢查比較定位、報價輸入焦點、減少動態及列印動畫停用。這些結果只涵蓋測試條件，尚未以實體手機或螢幕閱讀器驗收。
+The December 12, 2026 checks used a local static build in a standalone Chromium browser. At 390 × 720 px, switching cases preserved `scrollY=200`. At 390 × 680 px, answering from `scrollY=900` moved the page to 846. Further keyboard answers and replaying preserved that position, with the heading about 21 px from the top. At 1440 × 1000 px, answering an already visible question preserved `scrollY=150`. The checks covered comparison navigation, quote input focus, reduced motion, and disabled print animations. Physical phones and screen readers remain untested.
 
-## 保存與驗證邊界
+## Storage and Testing Limits
 
-localStorage key 為 `moneyshield-youth:v1`，保存語言、視圖、三情境進度、報價及檢核；確認重設回復預設工作區。損毀 JSON 回復預設，無效路徑／歷程會過濾，比較基準會依原歷程索引重映射。報價字串還原後仍經報價驗證。儲存受阻時顯示警示與中英「僅限本次練習」標籤，仍可在記憶體中操作。
+The `moneyshield-youth:v1` key in `localStorage` stores language, view, progress in each case, the quote, and its checklist. Confirming **Reset workspace** restores the defaults. Invalid JSON falls back to defaults. Recovery filters invalid paths and history and remaps the comparison baseline using the original history indexes. Restored quote strings go through quote validation. When storage is blocked, the workspace shows a warning and the localized **This session only** label. The workspace remains usable in memory.
 
-`app/budget-practice.tsx` 的金額、時間選擇、理解題答案與議價狀態只保留在本輪記憶體。切換語言或往返報價工具保留練習，切換情境、回退決策、重玩、確認重設或重新載入則回到預設值。
+Budget amounts, payment timing, the comprehension answer, and negotiation state in `app/budget-practice.tsx` persist only for the current exercise in memory. Switching languages or visiting Quote Builder and coming back preserves the draft. Switching cases, going back a step, replaying, confirming reset, or reloading restores the defaults.
 
-`tests/*.test.ts` 覆蓋三情境帳務／現金／工時、所有完整二元決策組合的帳目守恆、訂金、路徑保存去重與還原、損毀資料、報價驗證與進位。新增的 `tests/budget.test.ts` 涵蓋三案 48 條路徑各自的三種到帳時間，也檢查月中或月底缺口、儲蓄上限、零與輸入邊界。瀏覽器測試涵蓋中英文版面、路徑比較、報價、下載、列印樣式、重設與儲存受阻提示。沒有真人測試、跨瀏覽器完整測試或正式競賽驗收。
+`tests/*.test.ts` covers the ledgers, cash, hours, deposits, conservation of amounts across all complete two-choice paths, saved path deduplication and recovery, corrupt state, quote validation, and rounding. `tests/budget.test.ts` covers three payment timings for each of the 48 complete paths across the three cases. It also checks midmonth and month-end shortfalls, the savings cap, zero values, and input bounds. Browser checks covered both languages, path comparisons, quoting, downloads, print styles, resetting, and storage failure. Participant testing, full cross-browser testing, and formal competition acceptance remain pending.
 
-2026-12-13 下月預算前版使用 Node.js 24.16.0 與 pnpm 11.16.0 通過 lint、typecheck、25 項測試及靜態建置。以 Playwright Chromium 在 4412 本機靜態預覽檢查 320、390、768、1440 px 的繁中與英文流程，包含按鍵切換到帳日、金額驗證、理解題、草稿重設、路徑比較、TXT 下載及列印樣式。八組版面的 axe-core WCAG 2／2.1 A、AA 掃描未發現違規。
+On December 13, 2026, the earlier build with next month's budget passed lint, type checking, 25 tests, and the static build on Node.js 24.16.0 and pnpm 11.16.0. Playwright Chromium checks used the local static preview on port 4412 in Traditional Chinese and English at 320, 390, 768, and 1440 px. Checks covered keyboard changes to payment timing, amount validation, the comprehension question, draft reset, path comparison, TXT download, and print styles. axe-core found no WCAG 2 and 2.1 Level A or AA violations in the eight viewport and language combinations checked.
 
-同日新增雙重目標、客戶議價與練習單後，通過 lint、typecheck、29 項測試、靜態建置與 `git diff --check`。議價測試遍歷原三案 48 條路徑，涵蓋早收與晚收、折讓進位、負餘額與尾款守恆。以 Chromium 輸出繁中與英文練習單，兩個金額欄均為 100,000 TWD 時，各為單頁 A4。尚未以實體印表機、實體手機或螢幕閱讀器驗收。
+Later that day, with both targets, client negotiation, and the worksheet in place, lint, type checking, 29 tests, the static build, and `git diff --check` passed. Negotiation tests covered all 48 paths across the three cases, including early and late payment, discount rounding, negative balances, and conservation of the outstanding amount. Chromium produced one A4 page per language when both budget amount fields were set to TWD 100,000. Physical printers, physical phones, and screen readers remain untested.
 
-同日新增接案前現金流檢查後，通過 lint、typecheck、36 項測試、靜態建置與 `git diff --check`。Playwright Chromium 在 320、390、1440 px 實測繁中與英文報價、展開時的鍵盤焦點和捲動、TWD 與 USD、零及過大／空白輸入、同日收支、清除試算、跨語言保留、瀏覽器儲存、TXT 下載與 PDF 內容。亦用 390 px 繁中及 320 px 英文完成四步、雙重目標、下月比較、議價、路徑比較與 A4 練習單。這次檢查涵蓋本機 Chromium 靜態輸出，實體印表機、手機及輔助科技待驗。
+After the Pre-project Cash Flow Check was added that day, lint, type checking, 36 tests, the static build, and `git diff --check` passed. Playwright Chromium checks at 320, 390, and 1440 px covered quoting in both languages, keyboard focus and scrolling when expanding the check, TWD and USD, zero, out-of-range and blank inputs, same-day transaction order, clearing the check, persistence across language changes, browser storage, TXT downloads, and PDF contents. The checks also covered the four decisions, dual targets, next month's comparison, negotiation, path comparison, and the A4 worksheet at 390 px in Traditional Chinese and 320 px in English. The checks covered the local static build in Chromium. Physical printers, physical phones, and assistive technology remain untested.
 
-課程來源與展示限制見 [competition.md](../docs/competition.md)。
+See the [competition research](../docs/competition.md) for the lesson sources and limits of the demonstration.

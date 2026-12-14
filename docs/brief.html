@@ -1,122 +1,305 @@
-<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoneyShield Youth｜競賽研究摘要</title>
-<style>:root{--c:#99390c;--bg:#fff1e5}
-@page{size:A4;margin:0}
-*{box-sizing:border-box}
-body{margin:0;color:#172238;background:#e5e7ed;font:11.3pt/1.62 "PingFang TC","Microsoft JhengHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-article{margin:14px auto;background:white;width:210mm;min-height:296.6mm;padding:12mm 16mm 10mm;display:flex;flex-direction:column;break-after:page}
-article:last-child{break-after:auto}
-header,footer,.mark,.block{display:flex;align-items:center}
-header,footer{justify-content:space-between}
-header{border-bottom:2px solid var(--c);padding-bottom:12px;margin-bottom:20px}
-header,.mark,h1,h2,strong,b,a{color:var(--c)}
-.mark{font:bold 16pt Arial;gap:9px}
-svg{width:32px;height:32px}
-small,footer,header>span,.refs{font-size:9pt;line-height:1.5;font-weight:500;color:#465267}
-header>span{letter-spacing:.07em}
-h1,h2,p{margin:0}
-h1{font-size:22pt;line-height:1.32;letter-spacing:-.02em;margin:6px 0 4px;color:#172238}
-h2{font-size:14.3pt;line-height:1.4;margin:17px 0 5px}
-p+p{margin-top:6px}
-p{text-wrap:pretty}
-.lead{color:var(--c);font-weight:600;font-size:12.4pt}
-.fig{background:var(--bg);padding:15px 18px 16px;margin:17px 0 0;border-left:4px solid var(--c)}
-.fig h2{margin-top:0}
-.fig table{width:100%;border-collapse:collapse;font-size:10.6pt;margin:10px 0 11px;text-align:right}
-.fig td,.fig th{padding:6px 4px;border-top:1px solid #9ba5ba;border-bottom:1px solid #9ba5ba;font-variant-numeric:tabular-nums}
-.fig tr>:first-child{text-align:left;color:var(--c);font-weight:650;white-space:nowrap;padding-right:13px}
-.pair td:last-child{text-align:left}
-.money tr:first-child th{font-size:9.6pt;color:var(--c);font-weight:600}
-.money tr:nth-child(3) td:nth-child(3){color:#993311;font-weight:700}
-.block{align-items:baseline;margin-top:8px}
-.block b{flex:0 0 105px}
-.rule{border-top:1px solid #ccd0da;padding-top:12px;margin-top:15px}
-.end{margin-top:auto}
-.refs{padding-top:14px}
-.refs a{margin-right:12px;text-decoration-thickness:.7px;text-underline-offset:2px;white-space:nowrap}
-footer{border-top:1px solid #ccd0da;padding-top:9px;margin-top:12px}
-footer b{font-weight:600;letter-spacing:.1em}
-.write{margin-top:11px;height:30px;border-bottom:1px solid #81899b;background:linear-gradient(#81899b,#81899b) top/100% 1px no-repeat}
-.fine{margin-top:9px;font-size:9.6pt;color:#38435b}
-.flag{font-size:10pt;font-weight:650;color:var(--c);letter-spacing:.02em}
-.next{font-size:19pt}
- @media print{article{margin:0}
-body{background:white}
-}
- @media screen and (max-width:800px){article{margin:0 0 6px;width:100%;min-height:0;padding:22px 5%}
-h1{font-size:19pt}
-.mark{font-size:12pt}
-header>span{font-size:8pt}
-header{gap:12px;flex-wrap:wrap}
-.fig{padding:12px 10px}
-.fig table,.money tr:first-child td{font-size:9pt}
-.fig td,.fig th{padding:5px 2px}
-.fig tr>:first-child{white-space:normal;padding-right:5px}
-.block b{flex-basis:75px}
-.refs a{line-height:2}
-.write{display:none}
-}
- th{text-align:inherit}
-.fig table{font-variant-numeric:tabular-nums}
-.fig tr>th:first-child{padding-right:10px}
-.skill article:first-child .fig{margin-top:24px;padding-block:20px}
-.skill article:first-child .fig td,.skill article:first-child .fig th{padding-block:11px}
-.skill article:first-child h2{margin-top:19px}
-.skill article:first-child .fig h2{margin-top:0}
-@media screen and (max-width:600px){.money .fig th{font-size:9pt}
-.fig tr>th:first-child{padding-right:4px}
-}
-</style>
-<body class="money">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoneyShield Youth | NFTE Competition Brief</title>
+  <style>
+    :root {
+      --ink: #202833;
+      --muted: #49515c;
+      --accent: #923a1c;
+      --deep-accent: #762c15;
+      --tint: #fff2e7;
+      --rule: #d8c7bc;
+      --paper: #fffdfa;
+    }
+
+    @page { size: A4; margin: 0; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e9e6e2;
+      font: 11pt/1.47 system-ui, sans-serif;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: min(100%, 210mm);
+      min-height: 296mm;
+      margin: 22px auto;
+      padding: 12mm 15mm 10mm;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      box-shadow: 0 3px 18px #20283314;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 21px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--deep-accent);
+      font-size: 13pt;
+      font-weight: 750;
+    }
+
+    .brand svg { width: 28px; height: 28px; flex: none; }
+    .season, .context {
+      color: var(--deep-accent);
+      font-size: 8.5pt;
+      font-weight: 750;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      max-width: 20ch;
+      margin-top: 4px;
+      font: 700 30pt/1.06 Georgia, serif;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+      font-size: 13pt;
+      line-height: 1.25;
+      color: var(--deep-accent);
+    }
+
+    p + p { margin-top: 7px; }
+    section, .learning, .note { margin-top: 15px; }
+    a { color: var(--deep-accent); text-underline-offset: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .deck { margin: 8px 0 0; color: var(--accent); font-size: 12pt; font-weight: 650; }
+    .intro { margin-top: 9px; }
+    .pilot-status { margin-top: 7px; color: var(--muted); font-size: 9.5pt; }
+
+    .panel {
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--tint);
+    }
+
+    table {
+      width: 100%;
+      margin: 10px 0;
+      border-collapse: collapse;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td { padding: 7px 5px; border-bottom: 1px solid var(--rule); }
+    thead th { font-size: 9pt; line-height: 1.3; vertical-align: bottom; font-weight: 700; }
+    th { text-align: inherit; }
+    tr > :first-child { text-align: left; padding-left: 0; }
+    tr > :last-child { padding-right: 0; }
+    .shortfall { color: var(--deep-accent); font-weight: 750; }
+
+    .learning {
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .agenda { margin: 0; }
+    .agenda > div {
+      display: grid;
+      grid-template-columns: 10ch minmax(0, 1fr);
+      gap: 13px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .agenda dt { color: var(--deep-accent); font-weight: 700; }
+    .agenda dd { margin: 0; }
+    .note { color: var(--muted); font-size: 9.5pt; }
+    .writing-space {
+      height: 32px;
+      margin-top: 9px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .backmatter { margin-top: auto; padding-top: 14px; }
+    .sources {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 14px;
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 8.5pt;
+    }
+
+    .page-number { color: var(--deep-accent); font-weight: 750; white-space: nowrap; }
+
+    @media print {
+      body { background: var(--paper); font-size: 10.7pt; line-height: 1.4; }
+      .sheet { margin: 0; padding: 9mm 13mm 8mm; box-shadow: none; }
+      .masthead { margin-bottom: 16px; padding-bottom: 9px; }
+      section, .learning, .note { margin-top: 12px; }
+      .panel { padding-block: 11px; }
+      th, td { padding-block: 5px; }
+      .sheet + .sheet { break-before: page; }
+    }
+
+    @media screen and (max-width: 640px) {
+      body { font-size: 16px; }
+      .sheet { min-height: 0; margin: 0 0 8px; padding: 22px clamp(16px, 5vw, 28px); box-shadow: none; }
+      .masthead { align-items: flex-start; flex-direction: column; gap: 4px; margin-bottom: 17px; }
+      h1 { font-size: clamp(29px, 8vw, 38px); }
+      .panel { padding: 12px 10px; }
+      .panel h2 { font-size: 17px; }
+      table { font-size: 13px; }
+      thead th { font-size: 11px; }
+      th, td { padding-inline: 3px; }
+      .agenda > div { grid-template-columns: 1fr; gap: 2px; }
+      .note, .sources { font-size: 13px; }
+      .sources { row-gap: 7px; }
+      .writing-space { display: none; }
+    }
+  </style>
+</head>
+<body>
 <main>
-<article>
-<header><span class="mark"><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d='M4 5h24v22H4zM4 12h24M10 3v5M22 3v5M9 21l4-4 4 4 6-6'/></svg>MoneyShield Youth</span><span>NFTE &nbsp; / &nbsp; IMPACT LEAGUE &nbsp; 2026–27</span></header><section>
-<div class="flag">EverBank  ·  Smart Hustle　 /　SDG 04</div>
-<h1>月底有盈餘，月中卻付不出錢？</h1>
-<p class="lead">青年接案現金流　｜　接案前先算，最少要談多少訂金？</p>
-<h2>第一筆尾款，可能比帳單晚到</h2>
-<p>臺灣 16–24 歲初接插畫、剪輯或攝影案的青年，得先決定能否墊付材料。MoneyShield Youth 讓他們把案款、成本與支出放在同一條時間線，在答應案子前算出需要先收到的金額。</p>
-<p>藝創工會記下一位學生因業主轉帳上限而等到下月。另一篇公開訪談裡，剪輯新手既難談修改費，又被拖欠尾款。Clibo 另有平台撥款日。三種情況都值得練習，無法據此估算發生率。</p>
-<div class="fig">
-<h2>同一張插畫訂單，三種結果</h2>
-<p>期初 2,500 元，先付成本 1,150 元，剩下 1,350 元。插畫案款 4,600 元，第 14 天另付 3,000 元。假設無其他收支，以下皆為新臺幣。</p>
-<table aria-label="同一張插畫訂單，三種結果">
-<tr><th scope="col">收款條件</th><th scope="col">實收尾款</th><th scope="col">第 14 天支出後</th><th scope="col">下月底餘額</th></tr>
-<tr><th scope="row">第 7 天全收</th><td>4,600</td><td>2,950</td><td>2,950</td></tr>
-<tr><th scope="row">第 21 天全收</th><td>4,600</td><td>缺 1,650</td><td>2,950</td></tr>
-<tr><th scope="row">第 7 天收 95%</th><td>4,370</td><td>2,720</td><td>2,720</td></tr>
-</table>
-<p>第 7 天打九五折能避開缺口，代價是少收 230 元。若保留全額、改在開工先收 40%，第 14 天付完仍有 190 元。兩種方案都行，差別是誰先墊錢。</p></div>
-<h2>「不能先付四成，能少一點嗎？」</h2>
-<p>Wise 能開請款單，CFPB 工作表能逐週記帳。這裡可在報價時反推底線。若第 21 天才收尾款，先收 1,650 元剛好足夠，談整數比例要 36%。若客戶不付訂金，就要在第 14 天支出前收到款項。試算留在頁面，匯出報價不會把個人支出交給客戶。</p>
-<p class="rule"><b>SDG 04　</b>讓收入不固定的青年練習算缺口、比較條件及開口協商。沒手機、網路或銀行帳戶也可用印好的時間軸手算。比例只適用於這個例子。</p></section>
-<div class="end">
-<div class="refs"><a href="https://innovation.nfte.com/impact-challenges/everbank-smart-hustle-challenge/">官方題目</a> <a href="https://artcreator.tw/?page_id=12174">藝創工會・南應科大</a> <a href="https://clibo.tw/about/transaction">Clibo・撥款</a> <a href="https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf">CFPB・現金流表</a> <a href="https://wise.com/us/invoice-templates/freelancer">Wise・請款範本</a> <a href="https://vocus.cc/article/6563606dfd897800013fb23b">剪輯新手訪談</a></div>
-<footer><span>MoneyShield Youth　·　備賽研究　 /　2026.12.14</span><b>01　/　02</b></footer></div>
-</article>
-<article>
-<header><span class="mark"><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d='M4 5h24v22H4zM4 12h24M10 3v5M22 3v5M9 21l4-4 4 4 6-6'/></svg>MoneyShield Youth</span><span>NFTE &nbsp; / &nbsp; IMPACT LEAGUE &nbsp; 2026–27</span></header><section>
-<div class="flag">試辦提案　 /　學校與教育體系　 ·　未招募、未取得校方承諾</div>
-<h1 class="next">什麼時候，值得少收 230 元？</h1>
-<p>學校職涯中心可在社團第一次接案前開課。設計社團交接案例，資訊社每學期和教師重算網頁與紙本。無人維護網站時，沿用核對過的紙單。</p>
-<h2>第一輪怎麼做</h2>
-<div class="block"><b>課前</b>
-<p>每人用自備紙先做剪輯案，四步選 A。第 14 天支出 3,000 元，第 21 天收款。記下第 14 天的缺口及原因。</p></div>
-<div class="block"><b>課中  20 分</b>
-<p>5 分鐘先猜插畫案，10 分鐘兩人手算三個日期，5 分鐘比較有無訂金的條件，說明是否接受折讓。</p></div>
-<div class="block"><b>課後</b>
-<p>回到剪輯案，只把第二步改為先收 40% 訂金，其他條件不變，獨立重算。教師每學期複算答案，社團交接範本。</p></div>
-<p class="rule"><b>成本假設　</b>24 人兩人一組，印 12 張插畫練習單。每面 NT$1，共 NT$12，每人 NT$0.5。若每面 NT$2，共 NT$24。前後題用自備紙，備課約 30 分鐘，教室與人力另計。</p>
-<h2>什麼情況下值得繼續？</h2>
-<p>日期、缺口和原因都答對才計入。比較配對完成者的前後全對人數及比例，另列未完成者。</p>
-<p>至少 18 人完成配對、後測八成全對且全對人數增加，才換班複測。若把折讓當成待收，先改教法。不收真實收入或負債。</p>
-<div class="fig">
-<h2>個人實作　 /　為學生反思留一筆紀錄</h2>
-<p>試算同一案子，把訂金從 35% 改成 36%。先猜哪個足夠，再算第 14 天的餘額。若支出改成 6,000 元，全額先付是否夠用？</p>
-<p><strong>親自記錄　</strong>哪一次你改變了選擇？如果兩種條件都不夠，你會回頭改哪個約定？怎麼確認有效？</p>
-<div class="write"></div></div>
-<p class="fine"><strong>資料範圍　</strong>案款、成本和付款日期均為教學設定。試算只呈現這些條件下的現金餘額，不能保證實際收款或學習成效。</p></section>
-<div class="end">
-<div class="refs"><a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf">官方表單</a> <a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf">七項評分標準</a></div>
-<footer><span>MoneyShield Youth　·　備賽研究　 /　2026.12.14</span><b>02　/　02</b></footer></div>
-</article>
-</main></body></html>
+  <article class="sheet" aria-labelledby="cash-title">
+    <header class="masthead">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 5h24v22H4zM4 12h24M10 3v5M22 3v5M9 21l4-4 4 4 6-6"/>
+        </svg>
+        MoneyShield Youth
+      </span>
+      <span class="season">NFTE Impact League · 2026–27</span>
+    </header>
+    <div class="context">EverBank Smart Hustle Challenge · SDG 4</div>
+    <h1 id="cash-title">What if the bill comes before you get paid?</h1>
+    <p class="deck">Cash flow for young freelancers. Work out your minimum deposit before accepting a job.</p>
+
+    <section aria-labelledby="first-payment">
+      <h2 id="first-payment">Your first client may pay after the bill is due</h2>
+      <p>First-time illustrators, video editors, and photographers ages 16–24 in Taiwan must decide whether they can cover supplies and other costs upfront. MoneyShield Youth puts the agreed fee, work costs, and expenses on one timeline so freelancers can work out what they need to collect before starting.</p>
+      <p>The Art Creator Union documented a student who had to wait until the following month because the client hit a transfer limit. In a public interview, a new video editor described trouble negotiating revision fees and chasing an unpaid balance. Clibo has its own payout schedule. These examples show why the timing is worth practicing, but give no estimate of how often problems occur.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="illustration">
+      <h2 id="illustration">One illustration job, three outcomes</h2>
+      <p>Start with 2,500 and pay 1,150 in costs, leaving 1,350. The client owes 4,600 and another expense of 3,000 is due on day 14. Amounts are in TWD, with no other cash coming in or going out.</p>
+      <table aria-labelledby="illustration">
+        <thead>
+          <tr><th scope="col">Payment terms</th><th scope="col">Received</th><th scope="col">After day 14 expense</th><th scope="col">Next month’s close</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Day 7, full</th><td>4,600</td><td>2,950</td><td>2,950</td></tr>
+          <tr><th scope="row">Day 21, full</th><td>4,600</td><td class="shortfall">1,650 short</td><td>2,950</td></tr>
+          <tr><th scope="row">Day 7, 95%</th><td>4,370</td><td>2,720</td><td>2,720</td></tr>
+        </tbody>
+      </table>
+      <p>A 5% discount for payment on day 7 covers the bill but costs you 230. If you keep the full fee and collect a 40% deposit upfront, you have 190 left after the day 14 expense. Either works. What changes is who has to put up the money first.</p>
+    </section>
+
+    <section aria-labelledby="deposit">
+      <h2 id="deposit">“Could I put down less than 40%?”</h2>
+      <p>Wise helps you create invoices, and the CFPB worksheet tracks cash week by week. In MoneyShield Youth, you can work backward from the bill to set a minimum deposit when you quote. If the rest arrives on day 21, you need 1,650 upfront, or 36% if you negotiate in whole percentages. With no deposit, the payment has to arrive before the day 14 expense. The estimate stays on the page. Personal expenses never appear in the client’s export.</p>
+    </section>
+    <p class="learning"><strong>SDG 4.</strong> Young people with irregular income practice spotting shortfalls, comparing terms, and negotiating. With a printed timeline, they can do the math without a phone, internet, or bank account. The deposit rates apply only to this example.</p>
+
+    <div class="backmatter">
+      <nav class="sources" aria-label="Cash flow sources">
+        <strong>Sources</strong>
+        <a href="https://innovation.nfte.com/impact-challenges/everbank-smart-hustle-challenge/">Official challenge</a>
+        <a href="https://artcreator.tw/?page_id=12174">Art Creator Union campus talk</a>
+        <a href="https://clibo.tw/about/transaction">Clibo payouts</a>
+        <a href="https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf">CFPB cash flow worksheet</a>
+        <a href="https://wise.com/us/invoice-templates/freelancer">Wise invoice template</a>
+        <a href="https://vocus.cc/article/6563606dfd897800013fb23b">Video editor interview</a>
+      </nav>
+      <footer class="page-footer"><span>Competition research · December 14, 2026</span><span class="page-number">1 / 2</span></footer>
+    </div>
+  </article>
+
+  <article class="sheet" aria-labelledby="pilot-title">
+    <header class="masthead">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 5h24v22H4zM4 12h24M10 3v5M22 3v5M9 21l4-4 4 4 6-6"/>
+        </svg>
+        MoneyShield Youth
+      </span>
+      <span class="season">NFTE Impact League · 2026–27</span>
+    </header>
+    <div class="context">Proposed pilot for schools and education systems</div>
+    <h1 id="pilot-title">When is it worth taking 230 less?</h1>
+    <p class="pilot-status">Recruitment has yet to begin, and schools have made no commitments.</p>
+    <p class="intro">A school career center could lead the lesson before club members take their first freelance jobs. The design club could hand down cases, and the computing club and a teacher could check the web and paper calculations each semester. If website maintenance stops, use the verified paper version.</p>
+
+    <section aria-labelledby="lesson">
+      <h2 id="lesson">How the first session would work</h2>
+      <dl class="agenda">
+        <div>
+          <dt>Before class</dt>
+          <dd>On your own paper, choose A at all four steps of the Video editing case. Assume a TWD 3,000 expense on day 14 and payment on day 21. Record the day 14 shortfall and why it occurs.</dd>
+        </div>
+        <div>
+          <dt>20 minutes</dt>
+          <dd>Spend 5 minutes predicting the Illustration result, 10 minutes working through three dates in pairs, and 5 minutes comparing terms with and without a deposit. Explain whether you would accept the discount.</dd>
+        </div>
+        <div>
+          <dt>After class</dt>
+          <dd>Return to Video editing, change only step two to collect a 40% deposit, and recalculate on your own. The teacher rechecks the answers each semester, and the club passes on the template.</dd>
+        </div>
+      </dl>
+      <p class="note"><strong>Cost estimate.</strong> For 24 students working in pairs, print 12 Illustration worksheets. At NT$1 per printed side, the total is NT$12, or NT$0.50 per student. At NT$2 per side, the total is NT$24. Students supply their own paper for the before-and-after questions. Allow about 30 minutes to prepare. Classroom and staffing costs are separate.</p>
+    </section>
+
+    <section aria-labelledby="evaluation">
+      <h2 id="evaluation">When should we repeat the pilot?</h2>
+      <p>Count an answer as correct only when the date, shortfall, and reason are all right. Among students who complete both exercises, compare the number and percentage who get all three parts right before and after. Report incomplete pairs separately.</p>
+      <p>Repeat with another class if at least 18 students complete both exercises, at least 80% get all three parts right afterward, and more students get all three right than before. If students count the discount as money still owed, revise the lesson first. Collect no actual income or debt figures.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="try">
+      <h2 id="try">Try it yourself and record your thinking</h2>
+      <p>For the same job, change the deposit from 35% to 36%. Predict which is enough and calculate the day 14 balance. If the expense rises to 6,000, would full payment upfront cover it?</p>
+      <p><strong>Write down your decision.</strong> When did you change your mind? If neither set of terms works, what would you renegotiate? How would you check that it works?</p>
+      <div class="writing-space" aria-hidden="true"></div>
+    </section>
+    <p class="note"><strong>Scope.</strong> Fees, costs, and payment dates are fictional. The exercise shows balances under those assumptions. Real payment and learning outcomes remain unverified.</p>
+
+    <div class="backmatter">
+      <nav class="sources" aria-label="Competition sources">
+        <strong>Sources</strong>
+        <a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf">Official entry form</a>
+        <a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf">Seven judging criteria</a>
+      </nav>
+      <footer class="page-footer"><span>Competition research · December 14, 2026</span><span class="page-number">2 / 2</span></footer>
+    </div>
+  </article>
+</main>
+</body>
+</html>

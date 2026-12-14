@@ -1,52 +1,50 @@
-# 系統架構與元件邊界
+# Architecture and Component Boundaries
 
-## 架構原則
+## Architecture Principles
 
-- Repository 預設為單一 Git repository，只有根目錄可擁有 `.git/`。
-- `web/`、`app/`、`cms/`、`backend/`、`worker/` 等 component 本身就是 framework root；manifest 與 lockfile 直接位於該目錄。
-- 不建立 project-name 或 framework-name wrapper。跨 component 共用程式碼只有在至少兩個真實使用者存在時才放入 `packages/`。
-- 未指定技術時採公司基線：Node.js 24 LTS、TypeScript、pnpm、Next.js、React Native with Expo、Payload CMS、NestJS 與 PostgreSQL。
-- 學生因競賽、既有 starter、硬體、授權或團隊能力採不同技術時，以核准 Profile 記錄的選型為準。
-- 本機 Docker Compose project 固定為 `moneyshield_youth`。
-- 主要 Compose 檔明確設定頂層 `name: moneyshield_youth`，service 使用責任角色且原則上不設定 `container_name`。
+- The project uses a single Git repository by default, with `.git/` at the root only.
+- Component directories such as `web/`, `app/`, `cms/`, `backend/`, and `worker/` are their own framework roots. Manifests and lockfiles live directly in those directories.
+- Avoid wrapping a component in a directory named after the project or framework. Put shared code in `packages/` only once at least two components actually use it.
+- The company baseline applies when the project specifies no technology. It includes Node.js 24 LTS, TypeScript, pnpm, Next.js, React Native with Expo, Payload CMS, NestJS, and PostgreSQL.
+- If students choose a different stack because of competition requirements, an existing starter, hardware, licensing, or team experience, follow the approved choices in the [Project Profile](project-profile.md).
+- The local Docker Compose project is named `moneyshield_youth`.
+- The main Compose file sets the top-level `name: moneyshield_youth`. Service names describe their roles. Omit `container_name` by default.
 
+## Approved Component
 
+- `web/` serves the web frontend. Its configuration is `framework=Next.js`, `package_manager=pnpm`, and `technology_source=specified`.
 
-## 已核准元件
+## Directory Structure
 
-- `web/`：Web 前端；framework=`Next.js`；package_manager=`pnpm`；technology_source=`specified`。
+The project follows the company's standard component root layout without exceptions.
 
-## 結構例外
+## Component and Trust Boundaries
 
-無；使用公司固定 component root。
+- UI visibility provides no authorization. Trusted backend or platform boundaries handle secrets, databases, sensitive external APIs, and high-risk operations.
+- Update this document and the Project Profile and obtain approval before adding a component, changing its framework, runtime, or package manager, reassigning responsibilities, or introducing an external service.
 
-## 跨元件與信任邊界
+## Project Constraints
 
-- UI 可見性不是授權；秘密、資料庫、重要外部 API 與高風險操作由可信任的 backend／platform 邊界持有。
-- 新增 component、改變 framework／runtime／package manager、移動責任或建立新的外部服務前，先更新本文件與 Profile 並取得批准。
+- Progress stays in the current browser. The project collects no personal information and connects to no paid services.
 
-## 專案限制
+## Implementation as of December 12, 2026
 
-- 進度只存於本機，不收集個資或連接付費服務。
+- The project uses a single Next.js static export from `web/`. The `app/page.tsx` entry point loads the client-side workspace. There is no API, server database, or payment integration.
+- `app/practice.tsx` presents decisions and comparisons. `app/quote-tool.tsx` provides quotes and local exports. The scenario ledger, quote calculations, and state recovery live in `lib/scenarios.ts`, `lib/quote.ts`, and `lib/storage.ts`, respectively.
+- Treat `localStorage` as untrusted. Users can edit it, and browsers may block it. Recovery checks the data structure, filters history, and remaps comparison indexes. Restored quote inputs are validated separately. If saving fails, the workspace still works in memory, but changes may be lost on reload.
+- Downloads use browser Blobs, and PDF export uses the browser print dialog. Content stays on the device. The app requires no environment variables, secrets, Docker, or other components.
+- The [web README](../web/README.md) covers formulas, precision, and commands.
 
-## 目前實作（2026-12-12）
+## Next Month’s Budget as of December 13, 2026
 
-- 單一 `web/` Next.js 靜態匯出，`app/page.tsx` 載入 client 工作區；沒有 API、伺服器資料庫或付款整合。
-- `app/practice.tsx` 呈現決策與比較，`app/quote-tool.tsx` 提供報價及本機匯出；`lib/scenarios.ts`、`lib/quote.ts`、`lib/storage.ts` 分別處理帳目、報價、狀態還原。
-- localStorage 是使用者可編輯且可能受阻的本機儲存，不能當可信任資料來源。還原會檢查結構、過濾歷程並重映射比較索引；報價輸入另外驗證。儲存錯誤不阻擋記憶體中的操作，但不保證重新載入後保留。
-- 下載使用瀏覽器 Blob，PDF 透過瀏覽器列印；不向外傳送內容。無環境變數或秘密需求，不需 Docker 或其他元件。
-- 詳細公式、精度與指令見 [web README](../web/README.md)。
+After all four decisions, `app/budget-practice.tsx` passes the scenario's month-end cash and outstanding balance to `lib/budget.ts`. The calculation adds only payments received that month, subtracts the essential expense once, and separately calculates how much can go toward the savings goal. A negative balance represents a shortfall. Outstanding payments stay out of the cash balance. This exercise uses whole New Taiwan dollars independently of the Quote Builder's currency.
 
-## 下月預算（2026-12-13）
+`app/workspace.tsx` keeps the draft and comprehension answer in memory. Switching languages or visiting the Quote Builder and coming back preserves them. Replaying, changing cases, resetting, or reloading clears them. The `moneyshield-youth:v1` schema has no budget fields. Budgets and negotiations stay out of practice history, quotes, and quote exports.
 
-四步完成後，`app/budget-practice.tsx` 以該情境的月底現金和待收餘額呼叫 `lib/budget.ts`。試算只加當月實收、扣一次必要支出，另計儲蓄目標可達額。負餘額保留為缺口，仍未收到的款項不當作現金。此區只接受新臺幣整元，與自訂報價工具的幣別分開。
+`targetGaps` in `lib/scenarios.ts` computes two separate gaps, how far the agreed fee exceeds the client's budget and how far month-end cash falls below its target. The original `ledger` calculation is independent of these gaps. `negotiatePayment` in `lib/budget.ts` either multiplies the outstanding payment by 95% and rounds to whole dollars or keeps the full amount. It passes the result to `nextMonthBudget`. The customer owes nothing on the waived portion. `app/cash-worksheet.tsx` uses the same formulas to produce a separate print page and omits the worksheet when the expense or savings goal is invalid.
 
-草稿與理解題選擇由 `app/workspace.tsx` 在記憶體管理。切換語言及往返報價頁保留，重玩、換案、重設或重新載入會清空。沒有擴充 `moneyshield-youth:v1`，預算與議價不寫入歷程、報價或報價匯出檔。
+## Pre-project Cash Flow Check as of December 13, 2026
 
-`lib/scenarios.ts` 的 `targetGaps` 分別算出議定金額超過預算及月底現金不足的部分，原有 `ledger` 計算不變。`lib/budget.ts` 的 `negotiatePayment` 先將待收款乘 95% 後四捨五入至整元，或保留原額，再交由 `nextMonthBudget` 試算。折讓已免付，不列入待收。`app/cash-worksheet.tsx` 使用同一套算式產生獨立的列印頁。支出或目標無效時不產生練習單。
+`app/quote-tool.tsx` passes the existing `priceQuote` result to `app/cash-check.tsx` in the quote results. `lib/cash-check.ts` converts amounts to whole TWD or USD cents and sorts transactions by day, using a fixed order for transactions on the same day. It computes cash balances, the minimum deposit, the deposit percentage rounded up to a whole percent when feasible, and the latest safe day to receive the balance. The cash check counts days from the start of work. The client-facing quote counts days from delivery for its payment deadline.
 
-## 接案前現金流檢查（2026-12-13）
-
-`app/quote-tool.tsx` 將既有 `priceQuote` 結果帶入報價結果內的 `app/cash-check.tsx`。`lib/cash-check.ts` 將金額換為 TWD 整元或 USD 美分，按日排序並以固定同日順序計算現金餘額，另算最低訂金、上取整百分比與尾款安全到帳日。試算尾款日從開工日算起，公開報價的尾款期限從交付日算起。
-
-試算欄位由檢查元件在記憶體中管理，沒有新增 `Workspace` 或 localStorage 欄位。切換幣別、離開報價、重設或重載均清除試算。TXT 使用原報價結果與送出檢核，列印樣式隱藏整個試算區。
+The check keeps its inputs in component memory without adding fields to `Workspace` or `localStorage`. Changing currency, leaving the Quote Builder, resetting, or reloading clears the check. The TXT export uses the original quote and the **Before you send** checklist. Print styles hide the entire cash flow check.
